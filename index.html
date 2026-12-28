@@ -157,6 +157,9 @@ h2 + .part { margin-top: 0; }
 .rows p { color: var(--muted); }
 .rows .when { color: var(--cream); font-weight: 500; font-size: 18px; }
 .rows div p { margin-top: 2px; }
+.rows ul { list-style: none; margin: 6px 0 0; padding: 0; color: var(--muted); display: grid; gap: 5px; }
+.rows ul li { position: relative; padding-left: 20px; }
+.rows ul li::before { content: ""; position: absolute; left: 2px; top: calc(.5lh - 3px); width: 6px; height: 6px; background: #e3a35f; }
 .links { display: flex; flex-wrap: wrap; gap: 6px 34px; margin-top: 26px; font-family: var(--display); font-size: 27px; }
 .links a { padding: 8px 0; text-decoration-color: var(--roof); text-decoration-thickness: 2px; overflow-wrap: anywhere; }
 .links a:hover { color: var(--roof); }
@@ -245,22 +248,22 @@ footer p { position: relative; padding: 18px var(--gutter) 22px; color: var(--mu
         <h2>Experience</h2>
         <h3 class="part">Education</h3>
         <ol class="rows">
-          <li><p class="when">Aug 2025 to May 2029</p><div><h4>Purdue University</h4><p>Bachelor of Science in Mechanical Engineering, John Martinson Honors College. Indianapolis, Indiana.</p></div></li>
+          <li><p class="when">Aug 2025 to May 2029</p><div><h4>Purdue University</h4><p class="at">Indianapolis, Indiana</p><ul><li>Bachelor of Science in Mechanical Engineering</li><li>John Martinson Honors College</li></ul></div></li>
         </ol>
         <h3 class="part">Work</h3>
         <ol class="rows">
-          <li><p class="when">Indianapolis, IN</p><div><h4>Ice Host, Elevance Health Rink</h4><p>The outdoor winter rink next to Gainbridge Fieldhouse, downtown.</p></div></li>
-          <li><p class="when">Jun 2024 to Jun 2026</p><div><h4>Ice Cream and Pizza Server, Mary Anns</h4><p>Served food and drinks in a fast-paced dining room, kept to strict food safety standards, and worked with the kitchen and front of house to keep things running. Devils Lake, North Dakota.</p></div></li>
+          <li><p class="when">Dec 2026 to current</p><div><h4>Ice Host, Elevance Health Rink</h4><p class="at">Indianapolis, Indiana</p><ul><li>Enforce rink safety rules to ensure a safe environment for skaters of all skill levels</li><li>Assist guests with skate fitting and rentals</li><li>Manage crowd flow and respond quickly to on-ice falls or facility needs</li></ul></div></li>
+          <li><p class="when">Jun 2024 to Jun 2026</p><div><h4>Ice Cream and Pizza Server, Mary Anns</h4><p class="at">Devils Lake, North Dakota</p><ul><li>Served food and drinks in a fast-paced dining room</li><li>Kept to strict food safety standards</li><li>Worked with the kitchen and front of house to keep things running</li></ul></div></li>
         </ol>
         <h3 class="part">Clubs</h3>
         <ol class="rows">
-          <li><p class="when">2025 to 2026</p><div><h4>BioForge</h4><p>Member of the human machine interface team. Learned the foundations of large language models and hydrogels.</p></div></li>
-          <li><p class="when">2025 to 2026</p><div><h4>Newsletter Chair, Electrical and Computer Engineering Student Society</h4><p>Designed posters and flyers, and helped organize campus-wide events.</p></div></li>
-          <li><p class="when">2021 to 2023, 2025</p><div><h4>Build Team Captain, Robotics</h4><p>Played a key role in fabricating, assembling and troubleshooting the robot’s hardware.</p></div></li>
+          <li><p class="when">2025 to 2026</p><div><h4>BioForge</h4><ul><li>Member of the human machine interface team</li><li>Learned the foundations of large language models and hydrogels</li></ul></div></li>
+          <li><p class="when">2025 to 2026</p><div><h4>Newsletter Chair, Electrical and Computer Engineering Student Society</h4><ul><li>Designed posters and flyers</li><li>Helped organize campus-wide events</li></ul></div></li>
+          <li><p class="when">2021 to 2023, 2025</p><div><h4>Build Team Captain, Robotics</h4><ul><li>Played a key role in fabricating, assembling and troubleshooting the robot’s hardware</li></ul></div></li>
         </ol>
         <h3 class="part">Volunteering</h3>
         <ol class="rows">
-          <li><p class="when">350+ hours</p><div><h4>Helping where it’s needed</h4><p>Working alongside other volunteers and staff, juggling several jobs at once, and solving the problems nobody planned for.</p></div></li>
+          <li><p class="when">350+ hours</p><div><h4>Helping where it’s needed</h4><ul><li>Working alongside other volunteers and staff</li><li>Juggling several jobs at once</li><li>Solving the problems nobody planned for</li></ul></div></li>
         </ol>
       </div>
       <div class="stop"><canvas data-place="eatery" aria-hidden="true"></canvas><canvas data-place="pond" aria-hidden="true"></canvas></div>
@@ -792,7 +795,7 @@ const Build = {
   },
   school(g) {
     const br = M.brick(C.red, 23), rf = M.slateTile(C.teal, 6); Part.wall(g, -36, -34, 72, 34, br); Part.wall(g, -36, -5, 72, 5, M.stone(C.sand, { h: 5 })); Part.roof(g, -37, -60, 74, 24, rf, { r: C.teal, inset: 12 });
-    Part.wall(g, -11, -48, 23, 48, br); Part.gable(g, 0, -66, 15, 19, rf, br, { r: C.teal, band: 5 }); g.disc(0, -47, 4.5, C.sand[4]); g.disc(0, -47, 3.3, C.white[5]); g.line(0, -47, 0, -50, C.ink); g.line(0, -47, 2, -46, C.ink);
+    Part.wall(g, -11, -48, 23, 48, br); Part.gable(g, 0, -66, 15, 19, rf, br, { r: C.teal, band: 5 }); g.disc(0, -47, 4.5, C.sand[4]); g.disc(0, -47, 3.3, C.white[5]); g.line(0, -47, 0, -50, C.ink); g.line(0, -47, 2, -46, C.ink); g.note('smallclock', 0, -47);
     g.r(-5, -84, 11, 16, C.white[3]); g.r(-4, -82, 9, 11, C.ink); g.disc(0, -77, 2.6, C.gold[3]); g.r(-3, -75, 7, 1, C.gold[4]); g.r(-5, -84, 1, 16, C.white[5]); Part.cone(g, 0, -97, 9, 13, rf, { pow: 1 }); g.r(-8, -69, 17, 3, C.sand[4]);
     for (const x of [-31, -21, 16, 26]) Part.window(g, x, -26, 6, 14, { frame: C.cream, lit: x !== 16 }); Part.door(g, -6, -21, 13, 21, { r: C.teal, frame: C.sand }); DOOR_LOGO.forEach((row, j) => row.forEach((h, i) => { if (h) g.p(-6 + i, -15 + j, hex('#' + h)); })); g.r(-36, -36, 72, 2, C.sand[3]); g.dim(-36, -34, 72, 2, .3);
   },
@@ -892,7 +895,7 @@ const Build = {
     for (let v = -3.5; v <= 4; v += .4) for (let u = -7; u <= 7; u += .4) { const [x, y] = turn(u, v); g.p(x, y, Math.abs(u) > 5.6 ? tone(C.metal, 5 - (v + 3.5) * .5) : Math.abs(Math.abs(u) - 4.6) < .5 ? C.metal[1] : tone(C.metal, 4.5 - (v + 3.5) * .45 - (u > 2 ? .6 : 0))); }
     /* torn roof edge laps over the buried half */
     for (let x = -12; x < 11; x++) { const lip = -90 + Math.abs(x + 1) * .55 + (hash(x, 3, 12) - .5) * 4.5; for (let y = Math.round(lip); y < lip + 5; y++) if (y > -95 && Math.abs(x + 1) * 1.02 < y + 97) g.p(x, y, y - lip < 1 ? C.orange[4] : tone(C.orange, 2.8 - (x > 0 ? 1 : 0) + (hash(x >> 1, y, 2) - .5) * 1.6)); }
-    [[-2, -85], [-3, -84], [-2, -83], [-4, -82], [-4, -81], [2, -85], [3, -84], [3, -83], [5, -82]].forEach(([x, y]) => g.p(x, y, C.ink));
+    [[-2, -85], [-3, -84], [-2, -83], [-4, -82], [-4, -81], [2, -85], [3, -84], [3, -83], [5, -82]].forEach(([x, y]) => g.p(x, y, C.ink)); g.note('mallet', hx, hy);
   },
   cloudhouse(g) {
     /* a little house on its own weather */
@@ -1199,7 +1202,7 @@ class Dragon {
     const run = [0]; for (let k = 1; k < fine.length; k++) run.push(run[k - 1] + Math.hypot(fine[k][0] - fine[k - 1][0], fine[k][1] + fine[k][2] - fine[k - 1][1] - fine[k - 1][2])); const span = v => run[fine.findIndex(p => p[0] >= v)], unit = (span(TOWN.X1 + 14) - span(TOWN.X0 - 14)) / 1724, walk = s => { const P = []; let k = 0; for (let d = 0; d < run[run.length - 1] - 1; d += unit) { while (run[k + 1] < d) k++; const p = fine[k]; P.push([p[0], p[1] + p[2] * s, 0, p[4]]); }
       const swaps = SUMMITS.slice(1).map((b, n) => { const a = SUMMITS[n]; let best = -1, most = -999; P.forEach((p, i) => { if (p[0] < a + 12 || p[0] > b - 12) return; const r = room(p[0], p[1]); if (r > most) { most = r; best = i; } }); return best; }); /* wherever between two summits it has the most sky under it */
       let side = s > 0 ? 1 : 0, n = 0; P.forEach((p, i) => { if (i === swaps[n]) { n++; side = 1 - side; } p[2] = side; }); return P; };
-    this.path = walk(1); const other = walk(-1);
+    this.ground = ground; this.path = walk(1); const other = walk(-1);
     /* over and under: they take turns in open sky, but against rock the one in front is always the one on top */
     { const at = (P, x) => P[P.findIndex(p => p[0] >= x)] ?? P[P.length - 1], top = cross.map(([x, y], n) => { const a = at(this.path, x)[2], b = at(other, x)[2]; return a === b || clear(x, y) ? n & 1 : a; }); for (const p of this.path) p[3] = top[p[3]]; for (const p of other) p[3] = 1 - top[p[3]]; } this.lag = 0; /* nose to nose; raise it to let the second fly behind */
     this.sheets = [0, 1].map(() => ({ key: '', pen: new DragonPen(TOWN.X0 - 30, 60, TOWN.W + 60, 170) }));
@@ -1221,12 +1224,32 @@ class Dragon {
     }
     c.drawImage(slot.pen.sheets[front ? 1 : 0], X, Y);
   }
+  /* where the eyes are just now: [x, y, whose] for each that nothing in the scenery covers. veiled(x, y): is the town in front? */
+  eyes(t, cap, veiled) {
+    const h0 = this.enter + (((t * DRAGON_SPEED + this.start) % this.lap) + this.lap) % this.lap | 0, out = [], { X0, W } = TOWN;
+    [this, this.twin].forEach((o, n) => { const P = o.path, at = k => { const p = P[clamp(k, 0, P.length - 1)]; return [p[0], p[1] + Math.sin(k * .045 - t * .9) * 1.6]; }, h = h0 - (n ? this.lag : 0), p = P[h]; if (!p) return; const [x, y] = at(h), [bx, by] = at(h - 10), slope = clamp((y - by) / (x - bx || 1), -.8, .8), q = (n ? this : this.twin).path[h];
+      if (!p[3] && q && Math.abs(q[0] - p[0]) < 26 && Math.abs(q[1] - p[1]) < 15) return; /* the other head is passing in front */ const ex = Math.round(x) - 3, ey = Math.round(y + 2.5 * slope) - 6, i = ey * W + ex - X0; if (ex < X0 || ex >= X0 + W || (p[2] ? cap.d[i] : this.ground.some(g => g.d[ey * g.w + ex - X0])) || veiled(ex, ey)) return; out.push([ex, ey, n]); });
+    return out;
+  }
+  /* two long whiskers streaming back from the snout, one over the head and one under, ending just behind it. calls dab(place on the path, x, y, how far along 0-1) */
+  whiskers(head, t, dab) { const P = this.path, at = k => { const p = P[clamp(k, 0, P.length - 1)]; return [p[0], p[1] + Math.sin(k * .045 - t * .9) * 1.6]; };
+    for (const s of [1, -1]) for (let i = 0; i < 52; i++) { const q = head + 17 - i, [x, y] = at(q), [a, b] = at(q + 6), d = Math.hypot(a - x, b - y) || 1, off = s * (3 + 12 * Math.sin(clamp(i / 24, 0, 1) * 1.57) + Math.sin(t * 2.2 - i * .085 + s) * Math.min(3, i * .07)); dab(q, Math.round(x + (b - y) / d * off), Math.round(y - (a - x) / d * off), i / 51); } }
+  /* what shines on them after dark: the crest of scales down the back, and the whiskers. spot(x, y, whose, how bright, part) for everything in open view */
+  shine(t, cap, spot) {
+    const h0 = this.enter + (((t * DRAGON_SPEED + this.start) % this.lap) + this.lap) % this.lap | 0, { X0, W } = TOWN, L = this.len;
+    for (const h of h0 - this.enter < L + this.lag + 60 ? [h0, h0 + this.lap] : [h0]) [this, this.twin].forEach((o, n) => { const P = o.path, Q = (n ? this : this.twin).path, head = h - (n ? this.lag : 0), at = k => { const p = P[clamp(k, 0, P.length - 1)]; return [p[0], p[1] + Math.sin(k * .045 - t * .9) * 1.6]; };
+      const open = (q, x, y, r) => { const p = P[q], m = Q[q]; if (!p || x < X0 || x >= X0 + W) return false; if (!p[3] && m && Math.abs(m[1] - y) < r) return false; /* the other one lies across it */ const i = y * W + x - X0; return !(p[2] ? cap.d[i] : this.ground.some(g => g.d[y * g.w + x - X0])); };
+      for (let k = 18; k < L; k += 6) { const q = head - k; if (q < 0) break; const [x, y] = at(q), [a, b] = at(q + 3), u = k / L, r = u < .07 ? 3.4 + u * 24 : 5.1 * Math.pow(1 - (u - .07) / .93, .62) + .5, d = Math.hypot(a - x, b - y) || 1, nx = (b - y) / d, ny = -(a - x) / d, R = Math.max(1, Math.round(r)), H = 2 + r * .5, b1 = .5 + .5 * Math.sin(t * 1.6 + k * .06);
+        for (let j = 0; j < H; j++) { const X = Math.round(x + nx * (R + j) - j * .8), Y = Math.round(y + ny * (R + j)); if (open(q, X, Y, 7)) spot(X, Y, n, b1, j ? 'scale' : 'root'); } }
+      /* the forked tail */ { const q = head - L; if (q >= 0) { const [x, y] = at(q); for (let i = 0; i < 14; i++) for (const s of [-1, 0, 1]) { const X = Math.round(x - i), Y = Math.round(y + s * Math.sin(i / 14 * 2.6) * 5 + Math.sin(t * 2 - i * .3)); if (open(Math.max(0, q - i), X, Y, 7)) spot(X, Y, n, i / 13, 'tail'); } } }
+      o.whiskers(head, t, (q, x, y, u) => { if (open(q, x, y, 7)) spot(x, y, n, u, 'whisker'); }); });
+  }
   one(c, t, front, head, over) {
     const P = this.path, n = P.length, L = this.len, { col = '#637c95', dark = '#526b87' } = this;
     const at = k => { const p = P[clamp(k, 0, n - 1)]; return [p[0], p[1] + Math.sin(k * .045 - t * .9) * 1.6, p[2], p[3]]; }, ok = k => k >= 0 && (at(k)[2] ? front : !front) && at(k)[3] === over;
     for (let k = 0; k < L; k += 2) { const q = head - k; if (!ok(q)) continue; const [x, y] = at(q), [x2, y2] = at(q + 3), u = k / L, r = u < .07 ? 3.4 + u * 24 : 5.1 * Math.pow(1 - (u - .07) / .93, .62) + .5, d = Math.hypot(x2 - x, y2 - y) || 1, nx = (y2 - y) / d, ny = -(x2 - x) / d, X = Math.round(x), Y = Math.round(y), R = Math.max(1, Math.round(r));
       c.fillStyle = col; c.fillRect(X - R + 1, Y - R, 2 * R - 1, 2 * R); c.fillRect(X - R, Y - R + 1, 2 * R + 1, Math.max(1, 2 * R - 2));
-      if (k % 6 === 0 && u < .93) { c.fillStyle = dark; const h = 2 + r * .5; for (let j = 0; j < h; j++) c.fillRect(Math.round(x + nx * (R + j) - j * .8), Math.round(y + ny * (R + j)), j < 2 ? 2 : 1, 1); }
+      if (k % 6 === 0) { /* all the way down to the fork of the tail */ c.fillStyle = dark; const h = 2 + r * .5; for (let j = 0; j < h; j++) c.fillRect(Math.round(x + nx * (R + j) - j * .8), Math.round(y + ny * (R + j)), j < 2 ? 2 : 1, 1); }
       if (r > 2.6 && k % 4 === 0) { c.fillStyle = dark; c.fillRect(Math.round(x - nx * r * .45), Math.round(y - ny * r * .45), 2, 1); } }
     c.fillStyle = col;
     /* legs with spread claws */
@@ -1234,7 +1257,8 @@ class Dragon {
     /* tail plume */
     { const q = head - L; if (ok(q)) { const [x, y] = at(q); for (let i = 0; i < 14; i++) for (const s of [-1, 0, 1]) c.fillRect(Math.round(x - i), Math.round(y + s * Math.sin(i / 14 * 2.6) * 5 + Math.sin(t * 2 - i * .3)), 2, i < 9 ? 2 : 1); } }
     if (ok(head)) { const [x, y] = at(head), [bx, by] = at(head - 10), slope = clamp((y - by) / (x - bx || 1), -.8, .8); DRAGON_HEAD.forEach((row, j) => { for (let i = 0; i < row.length; i++) { const ch = row[i]; if (ch === ' ') continue; c.fillStyle = ch === 'e' ? '#f0e6c4' : ch === 'o' ? dark : col; c.fillRect(Math.round(x) + i - 13, Math.round(y + (i - 8) * slope) + j - 14, 1, 2); } });
-      c.fillStyle = dark; for (let i = 0; i < 20; i++) { c.fillRect(Math.round(x + 13 - i * .75), Math.round(y + 13 * slope * .6 - 3 - Math.sin(i / 20 * 2.4) * 9 + Math.sin(t * 2.2 - i * .35) * i * .1), 1, 1); c.fillRect(Math.round(x + 12 - i * .6), Math.round(y + 12 * slope * .6 + 5 + Math.sin(i / 20 * 2.2) * 8 + Math.sin(t * 2 - i * .3) * i * .1), 1, 1); } }
+}
+    c.fillStyle = dark; this.whiskers(head, t, (q, x, y) => { if (ok(q)) c.fillRect(x, y, 1, 1); });
   }
 }
 const DRAGON_HEAD = [
@@ -1322,6 +1346,8 @@ class Duel {
     g.r(-2, -12 + y, 6, 5, a => tone(O, 4 - (a + 2) * .2)); g.r(1, -9 + y, 4, 2, C.white[5]); g.p(4, -9 + y, C.pink[3]); g.p(2, -10 + y, K); g.p(4, -10 + y, K); g.p(-2, -11 + y, K); g.p(-1, -11 + y, K); g.p(-2, -9 + y, K); g.p(-1, -9 + y, K); g.p(1, -12 + y, K); g.p(3, -12 + y, K); g.r(-2, -14 + y, 2, 2, O[3]); g.p(-1, -13 + y, C.white[5]); g.r(3, -14 + y, 1, 2, O[3]); return g.outline(.8).canvas(); }
   /* the rainbow again, over anything that has just flown behind it, but still tucked behind the hills. hills: the painted layer */
   overBow(c, hills) { const make = () => { const v = Object.assign(document.createElement('canvas'), { width: this.bow.width, height: this.bow.height }); return Keep.hold(v, () => { const g = v.getContext('2d'); g.drawImage(this.bow, 0, 0); g.globalCompositeOperation = 'destination-out'; g.drawImage(hills, TOWN.X0 - DUEL.x + 65, 72 - 167); }); }, k = this.arch ??= make(); c.globalAlpha = .82; c.drawImage(k, DUEL.x - 65, 167 - 72); c.globalAlpha = 1; }
+  /* the clouds the rainbow stands in, and the pot, as they are drawn below */
+  rests(c, t) { const f = Math.round(Math.sin(t * .5)); c.drawImage(this.pot, DUEL.pot[0] - 10, DUEL.pot[1] - 14); [[0, -45 + f], [1, 47 - f]].forEach(([i, dx]) => c.drawImage(this.ends[i], DUEL.x + dx - 30, 143, 60, 40)); }
   drawBow(c) { c.globalAlpha = .82; c.drawImage(this.bow, DUEL.x - 65, 167 - 72); c.globalAlpha = 1; }
   /* where the mushroom's crown is, d pixels off centre */
   ground(d) { return DUEL.y + Math.max(0, 31 * (2 / Math.PI * Math.asin(Math.min(1, Math.pow(Math.abs(d) / 38, 1.18))) - .08) / .92); }
@@ -1411,10 +1437,10 @@ class Blast {
   }
   /* front = false: the blast and its smoke, beyond the peaks. front = true: the word it leaves behind. */
   draw(c, t, narrow, skyTop, front) {
-    const u = this.clock(t, narrow); if (u > BLAST.lasts || (front ? u < 7.4 : u > 16)) return; const o = narrow ? BLAST.narrow : BLAST.wide, { x: X } = o, Y = !narrow && o.y - skyTop - 2 < 52.8 * o.k ? o.y - 5 : o.y /* little sky: sit a touch higher */, K = narrow ? o.k : Math.max(.82, Math.min(o.k, (Y - skyTop - 2) / 52.8)), { W, H, d } = this, ox = W / 2 - 14, oy = H - 14;
+    if (!front) this.shown = null; const u = this.clock(t, narrow); if (u > BLAST.lasts || (front ? u < 7.4 : u > 16)) return; const o = narrow ? BLAST.narrow : BLAST.wide, { x: X } = o, Y = !narrow && o.y - skyTop - 2 < 52.8 * o.k ? o.y - 5 : o.y /* little sky: sit a touch higher */, K = narrow ? o.k : Math.max(.82, Math.min(o.k, (Y - skyTop - 2) / 52.8)), { W, H, d } = this, ox = W / 2 - 14, oy = H - 14;
     d.fill(0); const put = (x, y, col) => { if (x >= 0 && y >= 0 && x < W && y < H) d[y * W + x] = col; };
     if (front) this.spell(u, t, ox, oy + (narrow ? o.ty : Math.max(o.ty, skyTop + 16)) - Y); else this.boil(u, t, K, ox, oy, narrow, put);
-    this.c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(d.buffer), W, H), 0, 0); c.globalAlpha = front ? 1 : 1 - smooth((u - 11.5) / 4); c.drawImage(this.c, Math.round(X - ox + (front ? o.tx - X : 0)), Y - oy); c.globalAlpha = 1;
+    this.c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(d.buffer), W, H), 0, 0); c.globalAlpha = front ? 1 : 1 - smooth((u - 11.5) / 4); c.drawImage(this.c, Math.round(X - ox + (front ? o.tx - X : 0)), Y - oy); this.shown = { x: Math.round(X - ox + (front ? o.tx - X : 0)), y: Y - oy, a: c.globalAlpha, u, X: front ? o.tx : X, Y, K, front }; /* for the night */ c.globalAlpha = 1;
   }
   boil(u, t, K, ox, oy, narrow, put) {
     const { W, H, d } = this, rise = 1 - Math.pow(1 - clamp(u / 6.5, 0, 1), 2.4), heat = 1 - smooth((u - 4.6) / 5), scale = (x, y0, y1) => smooth((x - y0) / (y1 - y0)), thin = smooth((u - 5.2) / 7), climb = Math.pow(Math.max(0, u - 4.4) / 8, 1.25) * 6 * K;
@@ -1453,10 +1479,11 @@ class Blast {
 const STORM = { x: 350, y: 0, every: 27, first: 4 };
 class Storm {
   constructor() { this.cloud = puffs(new Surface(70, 36, 35, 20), [[-17, 3, 6], [-8, -1, 9], [4, -3, 10], [15, 2, 7], [23, 4, 4], [-23, 5, 4], [-2, 5, 8], [10, 6, 6]], ramp('2f3148 414660 575f78 737c90 929aa6 b4bab9'), 6, -.2); this.y = terrace(344) + 3 - 109; }
-  draw(c, t) {
+  /* glow: only what gives off light, for the night */
+  draw(c, t, glow, shape) { /* shape: just the cloud's outline, whatever the weather */
     const u = ((t - 10 - STORM.first) % STORM.every + STORM.every) % STORM.every; if (t < 10 + STORM.first) return; const lead = 2.2, gap = .9, X = STORM.x, Y = this.y, top = Y - 44; if (u > lead + gap * 2 + 3) return;
     const past = u - lead, hit = clamp(Math.floor(past / gap), 0, 2), h = past - hit * gap, n = Math.floor(t / STORM.every);
-    const seen = Math.min(smooth(u / 1.6), 1 - smooth((past - gap * 2 - .9) / 2)), s = this.cloud, z = seen * (1 + Math.sin(seen * Math.PI) * .12), blow = Math.round((1 - seen) * (past > 0 ? 34 : -58)); /* a wisp blows in from the west, swells, and later shrinks away east */ if (z > .06) for (let j = 0; j < s.h * z; j++) for (let i = 0; i < s.w * z; i++) { const q = s.d[Math.min(s.h - 1, j / z | 0) * s.w + Math.min(s.w - 1, i / z | 0)]; if (q) { c.fillStyle = rgb(h > 0 && h < .25 ? mix(q, C.white[5], .28) : q); c.fillRect(X + blow + Math.round(i - s.ox * z), Math.round(top + j - s.oy * z), 1, 1); } }
+    const seen = Math.min(smooth(u / 1.6), 1 - smooth((past - gap * 2 - .9) / 2)), s = this.cloud, z = seen * (1 + Math.sin(seen * Math.PI) * .12), blow = Math.round((1 - seen) * (past > 0 ? 34 : -58)); /* a wisp blows in from the west, swells, and later shrinks away east */ if (glow && !shape && h > 0 && h < .42) { const f = h < .22 ? 1 : 1 - (h - .22) / .2; halo(c, X, top + 4, 44, '150,190,255', .8 * f); halo(c, X, (top + Y) / 2, 40, '150,190,255', .55 * f); halo(c, X, Y, 34, '190,220,255', .8 * f); } if (z > .06 && (!glow || shape || h > 0 && h < .25)) for (let j = 0; j < s.h * z; j++) for (let i = 0; i < s.w * z; i++) { const q = s.d[Math.min(s.h - 1, j / z | 0) * s.w + Math.min(s.w - 1, i / z | 0)]; if (q) { c.fillStyle = rgb(h > 0 && h < .25 ? mix(q, C.white[5], .28) : q); c.fillRect(X + blow + Math.round(i - s.ox * z), Math.round(top + j - s.oy * z), 1, 1); } } if (shape) return;
     if (h > 0 && h < .42) { /* strike one, two, three: each takes its own path down */
       const a = h < .22 ? 1 : 1 - (h - .22) / .2, k = 1 + hit * 3; let x = X + [5, -9, 12][hit], y = top + 8; c.globalAlpha = a; while (y < Y - 1) { const ny = Math.min(Y - 1, y + 5 + hash(y | 0, n, k) * 5), left = Y - ny, nx = left < 1 ? X : X + (hash(ny | 0, n, k + 5) - .5) * Math.min(24, left * .75 + 4), L = Math.max(Math.abs(nx - x), ny - y); for (let i = 0; i <= L; i++) { const px = Math.round(lerp(x, nx, i / L)), py = Math.round(lerp(y, ny, i / L)); c.fillStyle = 'rgba(150,190,230,.45)'; c.fillRect(px - 2, py, 5, 1); c.fillStyle = '#e4f1f5'; c.fillRect(px - 1, py, 3, 1); c.fillStyle = '#ffffff'; c.fillRect(px, py, 1, 1); } if (hash(ny | 0, n, k + 8) > .5) { const s2 = hash(ny | 0, 3, k) > .5 ? 1 : -1; for (let i = 0; i < 9; i++) { c.fillStyle = '#cfe3ec'; c.fillRect(Math.round(nx + s2 * i * 1.1), Math.round(ny + i * .7 + (hash(i, ny | 0) - .5) * 2), 1, 1); } } x = nx; y = ny; } c.globalAlpha = 1; }
     if (h > 0 && h < 2.2) { const a = 1 - h / 2.2; for (const [r, k] of [[13, .14], [8, .24], [5, .3]]) { c.fillStyle = `rgba(190,224,240,${(a * k).toFixed(3)})`; for (let j = -r; j <= r; j++) { const w = Math.sqrt(r * r - j * j) | 0; c.fillRect(X - w, Y + 4 + j, w * 2 + 1, 1); } } for (let i = 0; i < 10; i++) { const q = h * (.7 + hash(i, 2)), vx = (hash(i, 3) - .5) * 44, x = X + vx * q, y = Y + 3 - 20 * q * hash(i, 4) + 26 * q * q; if (q < 1.3) { c.fillStyle = i & 1 ? '#fff7d6' : '#bfe0ec'; c.fillRect(Math.round(x), Math.round(y), 1, 1); } } }
@@ -1611,21 +1638,22 @@ class Folk {
     this.x = plot(34); this.y = terrace(this.x) + 2 - 98; /* the tower's sill */
   }
   /* rise: 0 hidden below the sill, 1 standing at it */
-  keepers(c, t, rise = 1) {
+  /* glow: only the staff's stone and the magic itself, for the night */
+  keepers(c, t, rise = 1, glow = false) {
     const { x, y } = this, u = ((t - CAST.first) % CAST.every + CAST.every) % CAST.every, on = t > CAST.first && rise === 1, casting = on && u < CAST.charge + .5, n = Math.floor((t - CAST.first) / CAST.every), sp = (n % 5 + 5) % 5, boom = on && u > CAST.charge + CAST.fly && u < CAST.charge + CAST.fly + 1.3;
-    c.save(); c.beginPath(); c.rect(x - 26, y - 40, 60, 40); c.clip(); const low = Math.round((1 - rise) * 20), breath = Math.sin(t * 2) > 0 ? 1 : 0;
+    const low = Math.round((1 - rise) * 20); if (!glow) { c.save(); c.beginPath(); c.rect(x - 26, y - 40, 60, 40); c.clip(); const breath = Math.sin(t * 2) > 0 ? 1 : 0;
     const croak = boom || (t % 6.3 > 5.6), hop = boom ? Math.round(Math.abs(Math.sin(u * 11)) * 3) : 0; c.drawImage(this.frog[croak ? 2 : t % 4.1 > 3.9 ? 1 : 0], x - 16, y - 17 + low - hop);
     c.drawImage(this.cat[t % 3.7 > 3.52 ? 1 : 0], x, y - 17 + low + (casting ? -1 : breath * 0)); c.restore();
     /* the barbarian's axe, shaken at the sky after every spell */
-    if (rise > .9) { c.save(); c.translate(x + 1, y - 2 - hop * 2); c.rotate(boom ? Math.sin(u * 16) * .22 : 0); c.drawImage(this.axe, -6, -21); c.restore(); dot(c, x - 2, y - 6 - hop, 4, 3, '#69a558'); }
+    if (rise > .9) { c.save(); c.translate(x + 1, y - 2 - hop * 2); c.rotate(boom ? Math.sin(u * 16) * .22 : 0); c.drawImage(this.axe, -6, -21); c.restore(); dot(c, x - 2, y - 6 - hop, 4, 3, '#69a558'); } }
     /* staff: rests on his shoulder, thrust up to cast */
-    const lift = casting ? smooth(clamp(u / .35, 0, 1)) * (1 - smooth(clamp((u - CAST.charge - .2) / .3, 0, 1))) : 0, sx = x + 15, top = y - 14 - Math.round(lift * 6) + low; if (rise > .9) { c.fillStyle = '#704a3f'; c.fillRect(sx, top, 2, y - top); c.fillStyle = '#b0865c'; c.fillRect(sx, top, 1, y - top); dot(c, sx - 1, top - 3, 4, 4, SPELL[on ? sp : 0][0]); dot(c, sx, top - 3, 2, 2, SPELL[on ? sp : 0][1]); }
+    const lift = casting ? smooth(clamp(u / .35, 0, 1)) * (1 - smooth(clamp((u - CAST.charge - .2) / .3, 0, 1))) : 0, sx = x + 15, top = y - 14 - Math.round(lift * 6) + low; if (glow) halo(c, sx + 1, top - 1, 9 + Math.sin(t * 2.2), SPELL[on ? sp : 0][2], .7); if (rise > .9) { if (!glow) { c.fillStyle = '#704a3f'; c.fillRect(sx, top, 2, y - top); c.fillStyle = '#b0865c'; c.fillRect(sx, top, 1, y - top); } dot(c, sx - 1, top - 3, 4, 4, SPELL[on ? sp : 0][0]); dot(c, sx, top - 3, 2, 2, SPELL[on ? sp : 0][1]); }
     if (!on) return; const [col, pale, rgbs] = SPELL[sp], ox = sx + 1, oy = top - 1, tx = x + 82 + (n * 37 % 5) * 5, ty = y - 54 - (n * 23 % 4) * 3;
-    if (u < CAST.charge) { const q = u / CAST.charge; halo(c, ox, oy, 5 + q * 13 + Math.sin(t * 30) * 1.5, rgbs, .9); for (let i = 0; i < 12; i++) { const k = (u * 1.7 + hash(i, n, 91)) % 1, a = i * .524 + u * 5, r = (1 - k) * 19; dot(c, ox + Math.cos(a) * r, oy + Math.sin(a) * r, 1 + (i & 1), 1 + (i & 1), i & 1 ? col : pale); } return; }
+    if (u < CAST.charge) { const q = u / CAST.charge; if (glow) halo(c, ox, oy, 14 + q * 22, rgbs, .45); halo(c, ox, oy, 5 + q * 13 + Math.sin(t * 30) * 1.5, rgbs, .9); for (let i = 0; i < 12; i++) { const k = (u * 1.7 + hash(i, n, 91)) % 1, a = i * .524 + u * 5, r = (1 - k) * 19; dot(c, ox + Math.cos(a) * r, oy + Math.sin(a) * r, 1 + (i & 1), 1 + (i & 1), i & 1 ? col : pale); } return; }
     const f = (u - CAST.charge) / CAST.fly, at = q => [lerp(ox, tx, q) + Math.sin(q * 19) * 3 * (1 - q), lerp(oy, ty, q) - Math.sin(q * Math.PI) * 17];
     if (f < 1.25) for (let i = 0; i < 22; i++) { const q = f - i * .018; if (q < 0 || q > 1) continue; const [a, b] = at(q); i % 4 === 1 ? twinkle(c, a, b + i * .3, i < 9 ? 2 : 1, pale) : dot(c, a + (hash(i, 1, 92) - .5) * 4, b + (hash(i, 2, 92) - .5) * 4 + i * .3, i < 6 ? 3 : 2, i < 6 ? 3 : 2, i & 1 ? col : pale); }
-    if (f < 1) { const [a, b] = at(f); halo(c, a, b, 12, rgbs, 1); return; }
-    const b = (u - CAST.charge - CAST.fly) / CAST.burst; if (b >= 1) return; const R = 23 * (1 - Math.pow(1 - Math.min(1, b * 1.8), 3)), a = b < .55 ? 1 : 1 - (b - .55) / .45, shape = SPELL_SHAPES[n & 3]; if (b < .3) halo(c, tx, ty, 32 * (1 - b), rgbs, 1 - b / .3); c.globalAlpha = a;
+    if (f < 1) { const [a, b] = at(f); if (glow) halo(c, a, b, 24, rgbs, .5); halo(c, a, b, 12, rgbs, 1); return; }
+    const b = (u - CAST.charge - CAST.fly) / CAST.burst; if (b >= 1) return; const R = 23 * (1 - Math.pow(1 - Math.min(1, b * 1.8), 3)), a = b < .55 ? 1 : 1 - (b - .55) / .45, shape = SPELL_SHAPES[n & 3]; if (glow) halo(c, tx, ty, R * 1.9, rgbs, .45 * a); if (b < .3) halo(c, tx, ty, 32 * (1 - b), rgbs, 1 - b / .3); c.globalAlpha = a;
     for (let i = 0; i < 64; i++) { const [px, py] = shape(i / 64), fall = b * b * b * 12 * hash(i, n, 93), X = tx + px * R, Y = ty + py * R + fall; if (Math.sin(t * 14 + i * 2.4) > -.75) dot(c, X, Y, 2, 2, i % 3 ? col : pale); } for (let i = 0; i < 16; i++) { const q = i / 16 * 6.283, r = R * (1.25 + hash(i, n, 94) * .5); twinkle(c, tx + Math.cos(q) * r, ty + Math.sin(q) * r * .9 + b * 6, b < .4 ? 1 : 0, col); } c.globalAlpha = 1;
   }
   /* a penguin in the red boat: mostly fishing, but every so often he puts the rod down and spins his volleyball */
@@ -1647,7 +1675,7 @@ class Folk {
   /* the swan glides back and forth below the shops, now and then dipping for weed */
   glide(c, t) {
     const p = this.S.enter.p(CUE.swan, 2.6), a = t * .075 + .6, x = lerp(704, 566 + Math.sin(a) * 36, smooth(p)), dir = p < 1 ? -1 : Math.cos(a) > 0 ? 1 : -1, y = 416 + Math.round(Math.sin(t * 1.4) * .6);
-    if (!p) return; const su = this.S.arr > CUE.swan + 8 ? (t - SUPREME.first) % SUPREME.every : -1; if (t > SUPREME.first && su >= 0 && su < SUPREME.lasts) { this.grandly = g => this.supreme(g, t, su, x, y, dir); return; } this.grandly = null;
+    if (!p) return; const su = this.S.arr > CUE.swan + 8 ? (t - SUPREME.first) % SUPREME.every : -1; if (t > SUPREME.first && su >= 0 && su < SUPREME.lasts) { this.grandly = g => this.supreme(g, t, su, x, y, dir); /* how brightly, and where, she shines after dark */ this.grandly.shine = [smooth(clamp((su - 1.4) / 1.1, 0, 1)) * (1 - smooth(clamp((su - 9.3) / 1.2, 0, 1))), x, y]; return; } this.grandly = null;
     c.save(); if (p < 1) { c.beginPath(); c.rect(400, 380, 654 - 400, 70); c.clip(); } /* sails out from under the bridge */ for (let i = 1; i < 4; i++) dot(c, x - dir * (6 + i * 5) - 3, y + (i & 1), 6 - i, 1, '#86b2b3'); dot(c, x - 12, y + 1, 23, 1, '#c4dcca'); c.save(); c.translate(Math.round(x), y); c.scale(dir, 1); c.drawImage(this.swan, -14, -20);
     /* her iced latte, in a clear cup with a domed lid and a straw; a sip every few seconds */
     { const s = t % 7, sip = s > 4.6 && s < 6.2 ? Math.sin((s - 4.6) / 1.6 * Math.PI) : 0, mx = Math.round(12 - sip * 2), my = Math.round(2 - sip * 3), k = '#2a2133'; for (let i = 0; i < 4; i++) dot(c, lerp(5, mx - 2, i / 3), lerp(-4, my - 4, i / 3), 3, 2, '#fbf7ea');
@@ -1663,17 +1691,17 @@ class Folk {
     const mug = (a, b, full) => { const k = '#2a2133'; dot(c, a - 1, b - 9, 8, 10, k); dot(c, a, b - 11, 6, 2, k); dot(c, a, b - 8, 6, 8, '#cfe6ec'); for (let j = 0; j < Math.round(6 * full); j++) dot(c, a, b - 1 - j, 6, 1, ['#85523a', '#9c653f', '#bd8655', '#d9ae7c', '#ecd2ac', '#f3e4cc'][j]); dot(c, a, b - 8, 1, 7, 'rgba(255,255,255,.7)'); dot(c, a + 3, b - 15, 1, 6, '#d0553c'); };
     for (let i = 0; i < 26; i++) if ((i + Math.floor(t * 5)) % 5) dot(c, x - 13 + i, Y0 + (i & 1), 1, 1, '#c4dcca');
     if (s < 1.4) { /* bottoms up */ const g = clamp(s / 1.1, 0, 1), sh = s > .9 ? Math.sin(s * 70) * 1.2 : 0; swan(0, -.12 * dir * Math.sin(g * 3.14), 1); mug(x + dir * 14 - 3 + sh, y - 2 - Math.sin(Math.min(1, g * 1.6) * 1.57) * 5, 1 - g); if (s > .7) for (let i = 0; i < 3; i++) { const q = (s * 2 + i / 3) % 1; dot(c, x + dir * (4 + i * 3), y - 16 - q * 9, 1, 2, '#fff6cf'); } return; }
-    if (s < 3.1 || s >= 9.1) { /* the spout, turning coffee, caramel and cream; the same again backwards */ const q = s < 3.1 ? (s - 1.4) / 1.7 : 1 - (s - 9.1) / 1.5; if (q > 0) { const H = 27 * smooth(clamp(q * 1.8, 0, 1)); if (s < 2.4) swan(Math.max(0, q) * 12, 0, Math.cos(s * 26)); halo(c, x, y - H * .5, 17 * clamp(q * 1.5, 0, 1), '255,214,140', .6);
+    if (s < 3.1 || s >= 9.1) { /* the spout, turning coffee, caramel and cream; the same again backwards */ const q = s < 3.1 ? (s - 1.4) / 1.7 : 1 - (s - 9.1) / 1.5; if (q > 0) { const H = 27 * smooth(clamp(q * 1.8, 0, 1)); if (s < 2.4) swan(Math.max(0, q) * 12, 0, Math.cos(s * 26)); haze(c, x, y - H * .5, 17 * clamp(q * 1.5, 0, 1), '255,214,140', .4);
         for (let j = 0; j < H; j++) { const w = (2 + j * .26) * (1 + Math.sin(j * .5 + t * 8) * .12) * (s < 3.1 ? 1 - clamp((s - 2.7) / .4, 0, 1) : 1 - clamp((9.5 - s) / .4, 0, 1)); for (let i = -Math.round(w); i <= w; i++) { const v = Math.sin(i * .5 / Math.max(1, w * .22) + j * .62 - t * 19); if (Math.abs(i) > w - 1.2 || hash(i + 40, j, 301) > .16) if (j < H - 1 - Math.abs(Math.sin(i * .9 + t * 9)) * 2.5) dot(c, x + i, Y0 - j, 1, 1, v > .5 ? '#fff6e4' : v > -.1 ? '#d9ae7c' : v > -.6 ? '#9c653f' : '#6b4030'); } }
         for (let i = 0; i < 12; i++) { const a = t * 9 + i * 2.4, r = 5 + (i % 5) * 2, h = ((i * .13 + t * .8) % 1) * 25; if (h < H) dot(c, x + Math.cos(a) * r, Y0 - h + Math.sin(a), 1, 1, i % 3 ? '#fff6e4' : '#b07a4c'); } } }
     if (up > 0) { /* herself */ const lift = up * (8 + Math.sin(t * 2.2) * 1.4), k = springy(clamp((s - 2.5) / .5, 0, 1)) * (s > 9.1 ? up : 1), cy = Y0 - lift, beat = Math.sin(t * 7), n = Math.floor(t * 9);
-      for (let i = 0; i < 12; i++) { const a = i * .5236 + t * .5, L = 17 + (i & 1) * 5 + Math.sin(t * 5 + i); for (let r = 9; r < L; r++) if ((r + n) % 4) { c.globalAlpha = up * .75 * (1 - (r - 9) / 15); dot(c, x + Math.cos(a) * r, cy - 11 + Math.sin(a) * r * .9, 1, 1, i & 1 ? '#fff6cf' : '#ffd45e'); } } c.globalAlpha = 1; halo(c, x, cy - 10, 15 * k, '255,220,130', .85 * up);
+      for (let i = 0; i < 12; i++) { const a = i * .5236 + t * .5, L = 14 + (i & 1) * 4 + Math.sin(t * 5 + i); for (let r = 9; r < L; r++) if ((r + n) % 4) { c.globalAlpha = up * .4 * (1 - (r - 9) / 11); dot(c, x + Math.cos(a) * r, cy - 11 + Math.sin(a) * r * .9, 1, 1, i & 1 ? '#fff6cf' : '#ffd45e'); } } c.globalAlpha = 1; haze(c, x, cy - 10, 17 * k, '255,220,130', .4 * up);
       /* wings of cream */ for (const d of [-1, 1]) for (let f = 0; f < 5; f++) { const a = -1 + f * .33 - beat * .22, L = (16 - f * 2.4) * k; for (let r = 3; r < L; r++) dot(c, x + d * (2 + Math.cos(a) * r) - 1, cy - 9 + Math.sin(a) * r - 1, 3, r > L - 2 ? 3 : 4, '#2a2133'); } for (const d of [-1, 1]) for (let f = 0; f < 5; f++) { const a = -1 + f * .33 - beat * .22, L = (16 - f * 2.4) * k; for (let r = 3; r < L; r++) dot(c, x + d * (2 + Math.cos(a) * r), cy - 9 + Math.sin(a) * r, 1, r > L - 2 ? 1 : 2, r > L - 3.5 ? '#e6c79a' : f & 1 ? '#fbf1df' : '#ffffff'); }
       c.save(); c.translate(x, Math.round(cy)); c.scale(k * (1 + Math.sin(t * 14) * .02), k); c.drawImage(cup, -10, -26); c.restore();
       /* beans in orbit, far side dimmer */ for (let i = 0; i < 4; i++) { const a = t * 2.1 + i * 1.571, X = x + Math.cos(a) * 12 * k, YY = cy - 6 + Math.sin(a) * 3; if (Math.sin(a) < 0 && Math.abs(Math.cos(a)) < .45) continue; dot(c, X - 1, YY - 1, 3, 2, '#3f2620'); dot(c, X, YY - 1, 1, 1, Math.sin(a) > 0 ? '#b8764a' : '#7d5038'); }
       for (let i = 0; i < 2; i++) { const q = (t * .5 + i / 2) % 1; c.globalAlpha = up * (1 - q) * .8; for (let j = 0; j < 3; j++) dot(c, x - 3 + i * 5 + Math.sin(q * 6 + j * .7 + i) * 1.4, cy - 28 - q * 8 - j, 1, 1, '#ffffff'); } c.globalAlpha = 1; for (let i = 0; i < 5; i++) { const q = (t * .9 + i * .37) % 1; twinkle(c, x + (hash(i, Math.floor(t * .9 + i * .37), 302) - .5) * 36, cy - 2 - hash(i, Math.floor(t * .9 + i * .37), 303) * 26, 1, i & 1 ? '#fff3b0' : '#ffffff'); }
-      /* light on the water, and rings where she hovers */ for (let i = 0; i < 2; i++) { const q = (t * .7 + i / 2) % 1, R = 5 + q * 11; c.globalAlpha = up * (1 - q); for (let a = 0; a < 6.28; a += .45) dot(c, x + Math.cos(a) * R, Y0 + 1 + Math.sin(a) * R * .16, 2, 1, '#ffe9b0'); } c.globalAlpha = 1; }
-    if (s > 2.45 && s < 3) { const q = (s - 2.45) / .55; for (let i = 0; i < 34; i++) { const a = i * .185, R = 5 + q * 25; dot(c, x + Math.cos(a) * R, y - 12 + Math.sin(a) * R * .8, 1, 1, `rgba(255,240,190,${(1 - q).toFixed(2)})`); } }
+      /* light on the water, and rings where she hovers */ for (let i = 0; i < 2; i++) { const q = (t * .7 + i / 2) % 1, R = 5 + q * 6; c.globalAlpha = up * (1 - q) * .45; for (let a = 0; a < 6.28; a += .45) dot(c, x + Math.cos(a) * R, Y0 + 1 + Math.sin(a) * R * .16, 2, 1, '#ffe9b0'); } c.globalAlpha = 1; }
+    if (s > 2.45 && s < 3) { const q = (s - 2.45) / .55; for (let i = 0; i < 34; i++) { const a = i * .185, R = 5 + q * 25; dot(c, x + Math.cos(a) * R, y - 12 + Math.sin(a) * R * .8, 1, 1, `rgba(255,240,190,${((1 - q) * .4).toFixed(2)})`); } }
     if (s >= 9.7) { /* froth, and a swan again, a little dizzy */ const q = clamp((s - 9.7) / .9, 0, 1), k = springy(clamp((s - 9.7) / .4, 0, 1)); swan(0, Math.sin(s * 9) * .14 * (1 - q), 1, k); mug(x + dir * 14 - 3, y + 2, clamp((s - 10.2) / .8, 0, 1)); for (let i = 0; i < 16; i++) { const a = i * .3927, r = q * (12 + (i % 4) * 4); if (q < 1) blob(c, x + Math.cos(a) * r, y - 8 + Math.sin(a) * r * .6, 2.6 * (1 - q), 2.6 * (1 - q), i % 3 ? '#fff6e4' : '#e6c79a'); } if (s < 11) for (let i = 0; i < 3; i++) twinkle(c, x + dir * 5 + Math.cos(t * 7 + i * 2.1) * 6, y - 17 + Math.sin(t * 7 + i * 2.1) * 2, 1, '#fff3a8'); }
   }
   /* a boat folded from a page of newspaper. It comes over the waterfall, down the stream and out under the footbridge, then pokes about the canal */
@@ -1745,9 +1773,9 @@ class Folk {
     c.save(); c.translate(x, y - bounceY); c.scale(face * (Math.abs(sx) < .18 ? .18 : sx), 1); c.drawImage(f, -17, -37); c.restore(); if (!moon && !spin && n >= 14) for (const s of [-1, 1]) twinkle(c, x + s * 11, y - 23 + (half & 1) * 4, 1 + (half & 1), '#fff6cf');
   }
   /* phoenix: a wide circuit, over the roofs on the near side and beyond the towers on the far side */
-  phoenix(c, t, front) {
+  phoenix(c, t, front, bright) {
     const E = this.S.enter, now = t; if (this.S.arr < CUE.hatch) return; const at = t => { const a = -t * .16 + 1.1, s = Math.sin(a), p = clamp((this.S.arr - (now - t) - CUE.hatch) / 2.6, 0, 1), e = smooth(p); return [lerp(634, 744 + Math.cos(a) * 455, e * e), lerp(376, 152 + s * (s > 0 ? 42 : 20) + Math.sin(t * 1.1) * 5, 1 - Math.pow(1 - p, 2.2)) , p < 1 || s > 0]; }, [x, y, f] = at(t); if (f !== front) return; const dir = at(t + .05)[0] > x ? 1 : -1, flick = Math.floor(t * 12);
-    halo(c, x, y - 1, 15 + Math.sin(t * 9), '255,170,70', .45);
+    haze(c, x, y - 1, bright ? 24 : 15, '255,160,70', bright ? .5 : .3);
     /* three long plumes trailing along the path */
     for (const n of [-1, 1, 0]) for (let i = 0; i < 20; i++) { const [a, b] = at(t - .03 - i * .0145 * (n ? .85 : 1.1)), q = i / 20, wob = Math.sin(t * 7 - i * .42 + n) * (.4 + q * 1.6), R = n ? 1 : 2; dot(c, a - dir * 3, b + n * q * 4 + wob, R, q > .8 ? 1 : R, q < .25 ? '#fff0a8' : q < .5 ? '#fcc24e' : q < .75 ? '#f58c33' : '#d2432c'); if (i === 19) dot(c, a - dir * 3 - 1, b + n * 4 + wob, 2, 2, '#fcc24e'); }
     for (let i = 0; i < 14; i++) { const age = (t * .8 + i / 14) % 1, n = Math.floor(t * .8 + i / 14), [a, b] = at(t - age * 1.25), k = hash(i, n, 96); dot(c, a - dir * 5 + (k - .5) * 7, b + 2 + age * age * 20 + Math.sin(age * 9 + i) * 1.4, 1, 1, age < .3 ? '#fff0a8' : age < .6 ? '#ffb04f' : (flick + i) & 1 ? '#e2572b' : '#8f3a34'); }
@@ -2265,14 +2293,14 @@ const MOONLIGHT = [84, 98, 164], NIGHTSKY = ramp('070a20 090d2a 0e1438 151d4b 1f
 /* the light on the road below the town: moonlit at the bridge, painted dark already farther down */
 const moonDown = f => { const q = smooth(clamp(f / .8, 0, 1)); return MOONLIGHT.map(v => Math.round(lerp(v, 255, q))); };
 class Night {
-  constructor(S) { this.S = S; this.p = this.k = this.on = 0; this.goal = 0; this.side = 1; }
+  constructor(S) { this.S = S; this.p = this.k = this.on = 0; this.goal = 0; this.bell = 0; this.side = 1; }
   /* one step of the clock; false once everything has settled */
   tick(dt) {
     const o = this.S.opening, was = this.p; this.side = !was && this.goal ? 1 : clamp(this.side + (this.goal ? dt : -dt) * 5, -1, 1); /* rises on the right, sets on the left */ this.p = this.goal ? Math.min(1, this.p + dt / 2.1) : Math.max(0, this.p - dt / 2.1); this.k = smooth(this.p);
-    const lamps = o && o.u < SHOW.reveal ? 0 : clamp((this.p - .42) / .58, 0, 1); this.on += clamp(lamps - this.on, -dt / .9, dt / 1.3); return this.p !== was || this.p !== this.goal || this.on !== this.goal;
+    const lamps = o && o.u < SHOW.reveal ? 0 : clamp((this.p - .42) / .58, 0, 1); this.on += clamp(lamps - this.on, -dt / .9, dt / 1.3); const bell = o ? 0 : this.goal ? 1 : clamp(this.p * 2.5 - .5, 0, 1); this.bell = bell > this.bell ? Math.min(bell, this.bell + dt / .15) : bell; return this.bell !== this.goal || this.p !== was || this.p !== this.goal || this.on !== this.goal;
   }
-  settle() { this.p = this.k = this.on = this.goal; this.side = 1; }
-  get turning() { return this.p !== this.goal || this.on !== this.goal; }
+  settle() { this.p = this.k = this.on = this.bell = this.goal; this.side = 1; }
+  get turning() { return this.bell !== this.goal || this.p !== this.goal || this.on !== this.goal; }
   /* built the first time somebody asks for the dark */
   prepare() {
     if (this.full) return; const { W, H, X0 } = TOWN, S = this.S, T = S.town, top = this.top = 140, rows = this.rows = H + top, lamp = new Float32Array(W * rows), add = (cx, cy, R, p) => { for (let y = Math.max(-top, cy - R | 0); y <= Math.min(H - 1, cy + R); y++) for (let x = Math.max(0, cx - X0 - R | 0); x <= Math.min(W - 1, cx - X0 + R); x++) { const d = Math.hypot(x + X0 - cx, (y - cy) * 1.1) / R; if (d < 1) { const i = (y + top) * W + x; lamp[i] = 1 - (1 - lamp[i]) * (1 - p * (1 - d) ** 1.5); } } };
@@ -2282,13 +2310,19 @@ class Night {
     for (let y = -top; y < H; y++) for (let x = 0; x < W; x++) { const i = (y + top) * W + x, q = Math.min(7, Math.floor(lamp[i] * 7 + dither(x, y + 160))), lit = y >= 0 && T.lit[y * W + x]; full[i] = lit ? 0xffffffff : steps[q]; glow[i] = lit ? rgba(255, 200, 110, 40) : bloom[q]; }
     const make = d => Keep.pixels(Object.assign(document.createElement('canvas'), { width: W, height: rows }), d, W, rows, true); this.full = make(full); this.glow = make(glow);
     const g = new Surface(8, H + HIGH, 0, HIGH); for (let y = -HIGH; y < H; y++) { const t = clamp((y + 250) / 440, 0, 1) * 7, n = Math.floor(t); for (let x = 0; x < 8; x++) g.p(x, y, NIGHTSKY[Math.min(7, n + (dither(x, y + HIGH) < t - n ? 1 : 0))]); } this.sky = g.canvas();
-    this.stars = Array.from({ length: 330 }, (_, i) => ({ x: X0 + hash(i, 1, 311) * W | 0, y: 130 - hash(i, 2, 311) ** .85 * 420 | 0, b: hash(i, 3, 311), s: i })); this.moon = moonDisc(); this.mask = document.createElement('canvas');
+    this.stars = Array.from({ length: 330 }, (_, i) => ({ x: X0 + hash(i, 1, 311) * W | 0, y: 130 - hash(i, 2, 311) ** .85 * 420 | 0, b: hash(i, 3, 311), s: i })); this.moon = moonDisc(); this.mask = document.createElement('canvas'); Keep.after.unshift(() => { this.bare = this.shades = this.sailAt = undefined; });
+  }
+  /* the mill's sails turn in front of its windows, so they stop the light: their shape is cut out of the lamplight each time they move */
+  millShade(t) {
+    const S = this.S, n = 23 - Math.floor(t * 2.6) % 24, sail = S.sailF[n], x = S.sails.x - 48 - TOWN.X0, y = S.sails.y - 48 + this.top; if (this.sailAt === n) return; this.sailAt = n;
+    const own = () => Object.assign(document.createElement('canvas'), { width: 96, height: 96 }), bare = this.bare ??= [this.full, this.glow].map(im => { const v = own(); v.getContext('2d').drawImage(im, x, y, 96, 96, 0, 0, 96, 96); return v; }), dark = this.shades ??= S.sailF.map(im => { const v = own(), g = v.getContext('2d'); g.drawImage(im, 0, 0); g.globalCompositeOperation = 'source-in'; dot(g, 0, 0, 96, 96, css(hex(rgbHex(MOONLIGHT)))); return v; });
+    [this.full, this.glow].forEach((im, i) => { const g = im.getContext('2d'); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(x, y, 96, 96); g.drawImage(bare[i], x, y); if (i) g.globalCompositeOperation = 'destination-out'; g.drawImage(i ? sail : dark[n], x, y); g.restore(); });
   }
   /* where the moon hangs once it is up: clear of the name, the hammer and the dragons */
   get berth() { const S = this.S, t = TOWN.H - S.h; if (S.close) return [S.left + S.w * .525, t + S.h * .207]; if (S.nail?.[0] === 1206) return [600, (S.under ?? t + 150) + 34]; return [1050, t + clamp(S.h * .15, 50, 92)] /* well to the right of the giant staff, even at full stretch */; }
   /* the light falls on a finished frame that has no sky yet, and then the sky goes in behind it. c: the frame's context */
   over(c, t, still) {
-    const { k, S } = this; if (!k) return; this.prepare(); const { w, h } = S, X = S.left, Y = TOWN.H - h, { X0, W, cx } = TOWN, on = this.on, cv = c.canvas, m = this.mask; if (m.width !== w || m.height !== h) { m.width = w; m.height = h; } const g = m.getContext('2d'); g.globalCompositeOperation = 'copy'; g.drawImage(cv, 0, 0);
+    const { k, S } = this; if (!k) return; this.prepare(); this.millShade(t); const { w, h } = S, X = S.left, Y = TOWN.H - h, { X0, W, cx } = TOWN, on = this.on, cv = c.canvas, m = this.mask; if (m.width !== w || m.height !== h) { m.width = w; m.height = h; } const g = m.getContext('2d'); g.globalCompositeOperation = 'copy'; g.drawImage(cv, 0, 0);
     c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = k; c.globalCompositeOperation = 'multiply'; const M = css(hex(rgbHex(MOONLIGHT))), R = on * 660, from = -this.top;
     c.setTransform(1, 0, 0, 1, -X, -Y); if (Y < from) dot(c, X, Y, w, from - Y, M);
     if (on >= 1) c.drawImage(this.full, X0, from); else if (!on) dot(c, X, Math.max(Y, from), w, TOWN.H - Math.max(Y, from), M); else for (let x = X0; x < X0 + W; x += 8) { if (x > X + w || x < X - 8) continue; const q = clamp((R - Math.abs(x - cx) - hash(x - X0 >> 3, 1, 313) * 34) / 20, 0, 1), n = Math.min(8, X0 + W - x); if (q < 1) { c.globalAlpha = k; dot(c, x, from, n, this.rows, M); } if (q) { /* over the plain dark, lighten back up */ c.globalAlpha = k; if (q >= 1) c.drawImage(this.full, x - X0, 0, n, this.rows, x, from, n, this.rows); } }
@@ -2299,8 +2333,38 @@ class Night {
     c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'destination-in'; c.drawImage(m, 0, 0);
     /* behind everything, nearest first: moon, stars, night, and whatever is left of the day */
     c.globalCompositeOperation = 'destination-over'; c.setTransform(1, 0, 0, 1, -X, -Y); this.heavens(c, t, still); c.globalAlpha = 1; if (k < 1) for (let i = 0; i < w; i += 8) c.drawImage(S.L.sky, X + i, -HIGH);
-    c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; if (!S.opening || S.opening.u > SHOW.reveal) S.legends.sky(c, t); if (on > .5) this.alive(c, t, still); c.restore();
+    c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; if (!S.opening || S.opening.u > SHOW.reveal) S.legends.sky(c, t); if (on > .5) this.alive(c, t, still); if (!S.opening && this.embers) { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = k; c.drawImage(this.embers, 0, 0);
+      /* the castle clock is lit from behind, and is the first light on: at once, before it is even dark */ if (this.bell) { c.setTransform(1, 0, 0, 1, -X, -Y); c.globalAlpha = this.bell; const { x, y } = S.clock, a = S.schoolClock; halo(c, x, y, 27, '255,214,130', .75); c.drawImage(this.dial(), x - 9, y - 9); /* the school's comes on with the windows round it, as the wave gets there */ const q = clamp((on * 660 - Math.abs(a.x - TOWN.cx) - 17) / 20, 0, 1) * k; if (q) { c.globalAlpha = q; halo(c, a.x, a.y, 15, '255,214,130', .7); c.drawImage(this.small ??= this.schoolDial(), a.x - 5, a.y - 5); } c.globalAlpha = 1; } } c.restore();
   }
+  /* The things that shine by themselves: rainbow, clock, dragons' eyes, phoenix, lightning, Latte Supreme.
+     They are painted a second time on a clear sheet, in step with the scene, and whatever passes in front of them is
+     rubbed out again; the sheet goes over the finished night untouched by the dark. */
+  ember(Y) {
+    this.prepare(); const { S } = this, sheet = n => { const v = this[n] ??= document.createElement('canvas'); if (v.width !== S.w || v.height !== S.h) { v.width = S.w; v.height = S.h; } const g = v.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.imageSmoothingEnabled = false; g.clearRect(0, 0, S.w, S.h); return g; };
+    const e = sheet('embers'), at = (g, x) => g.setTransform(1, 0, 0, 1, x, -Y), rub = (im, x, y) => { e.globalCompositeOperation = 'destination-out'; e.globalAlpha = 1; e.drawImage(im, x, y); e.globalCompositeOperation = 'source-over'; }, D = S.duel, { X0, W } = TOWN;
+    return {
+      /* the mushroom cloud burns from within: a white flash, then orange, dying down as the smoke cools */
+      boom: (x, near, t) => { const B = S.blast, b = B.shown; if (!b || b.front) return; at(e, x); const { u, X: a, Y: y, K } = b, heat = 1 - smooth(clamp((u - 5) / 6.5, 0, 1)), flash = Math.max(0, 1 - u / 1.1), rise = 1 - Math.pow(1 - clamp(u / 6.5, 0, 1), 2.4), cy = y - lerp(8, 42, rise) * K, beat = .9 + .1 * Math.sin(t * 7) * Math.sin(t * 3.1);
+        halo(e, a, cy, 62 * K * (.55 + .45 * rise), '255,120,40', .2 * heat * beat * b.a); halo(e, a, cy, 36 * K, '255,186,84', .16 * heat * b.a); if (flash) halo(e, a, y - 6, 60, '255,236,200', flash * .3); e.globalAlpha = b.a * lerp(.2, .58, heat); e.drawImage(B.c, b.x, b.y); e.globalAlpha = 1; if (!S.close) rub(S.L.peaks, X0, 0); rub(S.L.ridges, X0, 0); at(e, near); rub(S.L.hills, X0, 0);
+        /* what it throws on to the mountains in front */ at(e, x); halo(e, a, y - 26 * K, 90 * K, '255,140,60', (.06 * heat * beat + .04 * flash) * b.a); },
+      /* the dragons: the crest down each back to the forked tail, the whiskers, and their eyes */
+      drakes: (x, t) => { at(e, x); const cap = S.hills.stage, HUES = [['#7df0ff', '110,220,255', '#c9fbff'], ['#ff9af0', '255,130,235', '#ffd6fa']];
+        S.dragon.shine(t, cap, (a, y, n, b, part) => { const [col, air, pale] = HUES[n]; if (part === 'whisker') { e.globalAlpha = .95 - b * .35; dot(e, a, y, 1, 1, b < .12 || b > .94 ? pale : col); if (Math.round(b * 51) % 8 === 0) halo(e, a, y, 5, air, .4); return; } if (part === 'tail') { e.globalAlpha = .65 + .3 * Math.sin(t * 1.6 - b * 3); dot(e, a, y, 2, b < .65 ? 2 : 1, b > .8 ? pale : col); if (Math.round(b * 13) % 4 === 0) halo(e, a, y, 5, air, .35); return; } e.globalAlpha = .45 + .55 * b; dot(e, a, y, part === 'root' ? 2 : 1, 1, b > .8 ? pale : col); if (part === 'root') halo(e, a, y - 1, 4.5, air, .4); }); e.globalAlpha = 1;
+        for (const [a, y, n] of S.dragon.eyes(t, cap, () => false)) { if (t % (5.3 + n) < .14) continue; /* a blink */ halo(e, a + 1, y + 1, 10 + Math.sin(t * 2 + n), n ? '255,110,230' : '90,210,255', .95); dot(e, a - 1, y, 4, 2, HUES[n][0]); dot(e, a, y, 2, 2, n ? '#fff0fd' : '#f0feff'); } },
+      bow: (x, t) => { /* the arch, with its colours spilling into the air round it */ const im = this.arc ??= (() => { const v = Object.assign(document.createElement('canvas'), { width: D.bow.width + 40, height: D.bow.height + 40 }); return Keep.hold(v, () => { const g = v.getContext('2d'); g.globalCompositeOperation = 'lighter'; for (const [r, n, a] of [[4, 8, .05], [9, 14, .026], [15, 18, .015]]) { g.globalAlpha = a; for (let i = 0; i < n; i++) g.drawImage(D.arch ?? D.bow, 20 + Math.cos(i / n * 6.283) * r, 20 + Math.sin(i / n * 6.283) * r); } }); })();
+        at(e, x); e.globalAlpha = .42 + .08 * Math.sin(t * .9); e.drawImage(im, DUEL.x - 85, 75); e.globalAlpha = .5; e.drawImage(D.arch ?? D.bow, DUEL.x - 65, 95); e.globalAlpha = 1; const f = sheet('spare'); at(f, x); D.draw(f, t); e.setTransform(1, 0, 0, 1, 0, 0); rub(this.spare, 0, 0);
+        /* lit clouds at its feet, and the pot of gold with light spilling out of it */ at(e, x); const [px, py] = DUEL.pot, p = .85 + .15 * Math.sin(t * 1.9); halo(e, DUEL.x - 45, 164, 30, '255,226,196', .2); halo(e, DUEL.x + 48, 165, 28, '255,226,196', .16); halo(e, px, py - 10, 22 * p, '255,196,60', .42); e.globalAlpha = .3; D.rests(e, t); e.globalAlpha = 1; halo(e, px, py - 11, 11, '255,226,120', .4 * p); for (let i = 0; i < 7; i++) { const q = (t * .34 + i / 7) % 1; e.globalAlpha = Math.sin(q * 3.14) * .7; dot(e, px + (hash(i, 1, 504) - .5) * 12 + Math.sin(q * 6 + i) * 2, py - 13 - q * 22, 1, 1, i & 1 ? '#ffe27a' : '#fff8d0'); } e.globalAlpha = 1; if (Math.sin(t * 2.3) > .4) twinkle(e, px - 2, py - 11, Math.sin(t * 2.3) > .8 ? 2 : 1, '#fffbe0'); },
+      bird: (X, t, front, slow) => { const F = S.folk; at(e, -X); if (!front) { if (S.aloft) rub(S.L.ch, ...S.aloft); } else { rub(S.L.town, X0, 0); rub(S.sailF[23 - Math.floor(t * 2.6) % 24], S.sails.x - 48, S.sails.y - 48);
+          if (S.arr > 2) crackle(e, t, S.mallet.x, S.mallet.y);
+          /* the thundercloud hangs nearer than the dragons and the rainbow */ e.globalCompositeOperation = 'destination-out'; S.storm.draw(e, t, true, true); e.globalCompositeOperation = 'source-over'; S.storm.draw(e, t, true); if (S.arr > CUE.live) F.keepers(e, t, 1, true); /* the mages' spells */
+          /* the word the blast leaves behind glows like embers */ const w = S.blast.shown; if (w?.front) { e.setTransform(1, 0, 0, 1, slow, -Y); const g = 1 - smooth(clamp((w.u - 18) / 4, 0, 1)), a = smooth(clamp((w.u - 8.5) / 2.5, 0, 1)) * g; e.globalAlpha = a; e.drawImage(S.blast.c, w.x, w.y); e.globalAlpha = 1; at(e, -X); } }
+        F.phoenix(e, t, front, true); },
+      latte: (X, t) => { const G = S.folk.grandly; if (!G?.shine?.[0]) return; const [a, x, y] = G.shine, f = sheet('spare'); at(f, -X); haze(f, x, y - 14, 30, '255,206,110', .4); for (let i = 0; i < 9; i++) { const w = 26 - i * 2.2 + Math.sin(t * 4 + i * 1.3) * 5; dot(f, x - w / 2, y + 5 + i * 2, w, 1, `rgba(255,226,150,${(.5 - i * .05).toFixed(2)})`); } G(f); e.setTransform(1, 0, 0, 1, 0, 0); e.globalAlpha = a * .78; e.drawImage(this.spare, 0, 0); e.globalAlpha = 1; } };
+  }
+  /* the little clock in the school's gable, in the same warm glass */
+  schoolDial() { const { x, y } = this.S.schoolClock, T = this.S.town, { W, X0 } = TOWN, g = new Surface(11, 11, 5, 5); for (let j = -5; j <= 5; j++) for (let i = -5; i <= 5; i++) { const v = T.d[(y + j) * W + x + i - X0], l = ((v & 255) * .4 + (v >> 8 & 255) * .45 + (v >> 16 & 255) * .15) / 255; if (i * i + j * j > 20) continue; if (l > .72) g.p(i, j, mix(hex('#fff6cf'), hex('#ffd27a'), Math.hypot(i, j) / 5)); else if (i * i + j * j < 13) g.p(i, j, mix(v, hex('#5a3420'), .4)); } return g.canvas(); }
+  /* the castle clock's face with the lamp behind it: warm glass, dark hands */
+  dial() { const n = new Date(), m = n.getHours() * 60 + n.getMinutes(); if (this.dialAt !== m || !this.glass) { this.dialAt = m; const g = new Surface(19, 19, 9, 9); clockFace(g, 0, 0, new Date()); for (let i = 0; i < g.d.length; i++) { const v = g.d[i]; if (!v) continue; const l = ((v & 255) * .4 + (v >> 8 & 255) * .45 + (v >> 16 & 255) * .15) / 255, x = i % 19 - 9, y = (i / 19 | 0) - 9; if (l > .55) g.d[i] = mix(hex('#fff6cf'), hex('#ffcf6e'), Math.min(1, Math.hypot(x, y) / 9)); else g.d[i] = mix(v, hex('#5a3420'), .4); } this.glass = g.canvas(); } return this.glass; }
   heavens(c, t, still) {
     const { k, S } = this, X = S.left, w = S.w, up = smooth(clamp((k - .12) / .88, 0, 1)), [mx, my] = this.berth, x = Math.round(mx + (1 - up) * 150 * this.side), y = Math.round(my + (1 - up) ** 1.5 * (200 - my)), out = clamp((k - .45) / .55, 0, 1);
     c.globalAlpha = clamp(k * 5, 0, 1); c.drawImage(this.moon, x - 19, y - 19); for (const [r, a] of [[21, .3], [28, .17], [38, .1]]) { c.globalAlpha = a * k; for (let j = -r; j <= r; j++) { const e = Math.sqrt(r * r - j * j) | 0; dot(c, x - e, y + j, e * 2 + 1, 1, '#a9c0ff'); } }
@@ -2378,7 +2442,7 @@ class Scene {
     this.L.ch = this.L.cloudhouse.canvas();
     this.clouds = [[150, 60, 66, .9, 1], [84, 330, 40, .6, 2], [118, 575, 92, .8, 3], [196, 1056, 78, 1, 4], [92, 1130, 52, .6, 5], [130, 1290, 104, .8, 6], [64, 740, 38, .5, 7], [170, 1010, -34, .7, 8], [96, 1230, -78, .6, 9], [120, 800, -96, .8, 10], [74, 1120, -128, .5, 11], [140, 240, -150, .7, 12]].map(([w, x, y, v, s]) => { const c = cloud(w, s * 7); return { im: c.canvas(), ox: c.ox, oy: c.oy, x, y, v }; });
     const A = k => T.anchors.filter(a => a.type === k);
-    this.smoke = A('smoke').filter((a, i) => i % 5 !== 1 && i % 5 !== 3); this.flags = A('flag'); this.sails = A('sails')[0]; this.fountain = A('fountain')[0]; this.forge = A('forge')[0]; this.laundry = A('laundry'); this.beacon = A('beacon')[0]; this.neon = A('neon')[0]; this.clock = A('clock')[0]; this.windows = A('window').filter((a, i) => i % 4 === 0 && a.on);
+    this.smoke = A('smoke').filter((a, i) => i % 5 !== 1 && i % 5 !== 3); this.flags = A('flag'); this.sails = A('sails')[0]; this.fountain = A('fountain')[0]; this.forge = A('forge')[0]; this.laundry = A('laundry'); this.beacon = A('beacon')[0]; this.neon = A('neon')[0]; this.clock = A('clock')[0]; this.schoolClock = A('smallclock')[0]; this.mallet = A('mallet')[0]; this.windows = A('window').filter((a, i) => i % 4 === 0 && a.on && !(Math.abs(a.x - this.sails.x) < 50 && Math.abs(a.y - this.sails.y) < 50)); /* not behind the sails */
     this.sailF = sailFrames(); this.dragon = new Dragon(this.peaks, this.ridges, this.hills); this.pegasus = new Pegasus(); this.duel = new Duel(); this.blast = new Blast(this.dragon); this.storm = new Storm(); this.folk = new Folk(); this.enter = new Arrivals(this); this.legends = new Legends(this); this.sticks = new Sticks(this); for (const k of [this.pegasus, this.duel, this.folk]) k.S = this;
     const pal = [{ hair: C.wood, top: C.red, legs: C.slate, hat: C.straw }, { hair: C.orange, top: C.teal, legs: C.wood, skirt: 1, apron: C.white }, { hair: C.darkwood, top: C.blue, legs: C.darkwood, carry: C.wood }, { hair: C.slate, top: C.plum, legs: C.slate, hat: C.plum }, { hair: C.straw, top: C.pink, legs: C.wood, skirt: 1 }, { hair: C.darkwood, top: C.leaf, legs: C.wood, hat: C.leaf, skin: C.wood }, { hair: C.wood, top: C.cream, legs: C.blue, carry: C.orange }, { hair: C.darkwood, top: C.gold, legs: C.slate, skirt: 1, skin: C.wood }];
     this.walkers = pal.map((p, i) => ({ f: [0, 1, 2, 3].map(k => person(p, k).canvas()), x: [240, 455, 560, 742, 820, 1010, 330, 1180][i], dir: i & 1 ? -1 : 1, off: [2, -3, 5, 0, 4, -2, -4, 3][i], v: 5 + (i * 37 % 5) * .8, rest: 0, a: [184, 340, 400, 480, 600, 850, 200, 985][i], b: [400, 640, 800, 900, 1050, 1240, 520, 1246][i] }));
@@ -2420,7 +2484,7 @@ class Scene {
   finish() { if (!this.opening) return; const whole = this.opening.u >= SHOW.length; this.sway = Math.min(this.opening.u, CUE.live); if (whole) { this.lag = this.opening.u; this.tEnd = this.t; } this.opening = null; this.fit(); this.sync?.(); if (whole) { this.flush(690, 120); this.flush(620, 180); this.flush(880, 170); } this.onFinish?.(); }
   /* the hammer in the sky: tear it all down and build it again, slowly */
   replay(rate = 1 / 3) {
-    if (this.opening) return; const o = this.show ??= new Opening(this); this.t = 10; this.night.on = 0; this.relight?.(); this.lag = undefined; this.puffs = []; this.leaves = []; this.birds = []; this.walkers.forEach((w, i) => { w.x = this.homes[i][0]; w.dir = this.homes[i][1]; w.rest = 0; }); o.restart(rate); this.opening = o; this.fit(); this.draw();
+    if (this.opening) return; const o = this.show ??= new Opening(this); this.t = 10; this.night.on = this.night.bell = 0; this.relight?.(); this.lag = undefined; this.puffs = []; this.leaves = []; this.birds = []; this.walkers.forEach((w, i) => { w.x = this.homes[i][0]; w.dir = this.homes[i][1]; w.rest = 0; }); o.restart(rate); this.opening = o; this.fit(); this.draw();
   }
   flush(x, y) { for (let i = 0; i < 6; i++) this.birds.push({ x: x + i * 3 - 8, y: y - Math.random() * 5, vx: (i & 1 ? 1 : -1) * (14 + Math.random() * 20), vy: -26 - Math.random() * 14, a: i }); }
   stageCap() { const { W, H } = TOWN, h = this.hills, m = h.stage, d = new Uint32Array(W * H); for (let i = 0; i < W * 236; i++) if (m.d[i]) d[i] = h.d[i]; return Keep.pixels(Object.assign(document.createElement('canvas'), { width: W, height: H }), d, W, H, true); }
@@ -2442,21 +2506,24 @@ class Scene {
     far(.45, () => { const small = this.close; this.dragon.draw(c, t, false); const roof = Math.max(Y, this.ceiling ?? Y); if (!small) this.blast.draw(c, t, small, roof, false); /* beyond the great peaks */ c.drawImage(L.peaks, TOWN.X0, 0);
       if (small) this.blast.draw(c, t, small, Y, false); /* phones: the title hides the high skyline, so behind the nearer ridge */ c.drawImage(L.ridges, TOWN.X0, 0); });
     far(.7, () => c.drawImage(L.hills, TOWN.X0, 0));
+    const glow = this.night.k && !this.opening ? this.night.ember(Y) : null; /* everything that shines by itself, painted again on a sheet of its own: see NIGHT */
     far(.45, () => this.dragon.draw(c, t, true)); /* nearer than every hill, so no slope ever cuts across it */
     far(.7, () => { c.drawImage(this.cap ??= this.stageCap(), TOWN.X0, 0); /* but not than the mushroom the two are fighting on */ this.duel.overBow(c, L.hills); this.duel.draw(c, t); });
+    if (glow) { glow.boom(wide(.45), wide(.7), t); glow.drakes(wide(.45), t); glow.bow(wide(.7), t); }
     /* distant falls: running water and mist, moving with the hills */
     c.save(); c.translate(wide(.7), 0); for (const f of FALLS) { const H = f.foot - f.y; const pour = this.enter.p(CUE.falls, .9) ** 2; for (let i = 0; i < f.w * 2.4; i++) { const k = (t * 26 + hash(i, f.x) * H) % H; if (k > H * pour) continue; const q = hash(i, 4, f.x) - .5; px(f.x + q * (f.w + k * .07), f.y + k, i % 3 ? '#f8f6e6' : '#c3dbd3', 1, Math.min(5 + hash(i, 2) * 8, H - k)); } for (let i = 0; i < 12; i++) { const a = (t * .22 + hash(i, 8, f.x)) % 1, R = 2 + a * 5; c.fillStyle = `rgba(240,242,226,${(.42 * (1 - a)).toFixed(2)})`; const mx = Math.round(f.x + (hash(i, 9, f.x) - .5) * 26), my = Math.round(f.foot - 14 - a * 12); for (let j = -R | 0; j <= R; j++) { const w = Math.sqrt(R * R - j * j) | 0; c.fillRect(mx - w, my + j, w * 2 + 1, 1); } } } c.restore();
     c.translate(-X, 0); if (!this.night.k) this.legends.sky(c, t); /* by night the constellations shine by themselves */ this.drawFlocks(px, 0);
     for (const b of this.birds) { const u = Math.sin(b.a) > 0 ? -1 : 1, col = '#4a4a5e'; px(b.x - 2, b.y + u, col, 2); px(b.x, b.y, col); px(b.x + 1, b.y + u, col, 2); }
     const fl = Math.round(Math.sin(t * .7) * 1.6); const [hx, hy] = this.perch(); /* high above the sails, clear of the menu */ c.drawImage(L.ch, ...(this.aloft = [hx - L.cloudhouse.ox, hy + fl - L.cloudhouse.oy]));
     if (this.arr > 6) this.drawPuffs(c, px, [{ x: hx + 11, y: hy - 52 + fl, a: (t * .8) % 6, r: .3 }, { x: hx + 11, y: hy - 52 + fl, a: (t * .8 + 2) % 6, r: .6 }, { x: hx + 11, y: hy - 52 + fl, a: (t * .8 + 4) % 6, r: .1 }].filter(p => p.a < (this.arr - 6) * .8).map(p => ({ ...p, x: p.x + p.a * 2, y: p.y - p.a * 4 })));
-    this.pegasus.draw(c, t, false); this.folk.bee(c, t, false); this.folk.phoenix(c, t, false);
+    this.pegasus.draw(c, t, false); this.folk.bee(c, t, false); this.folk.phoenix(c, t, false); if (glow) glow.bird(X, t, false);
     c.drawImage(L.town, TOWN.X0, 0); { const d = new Date(), k = d.getHours() * 60 + d.getMinutes(); if (k !== this.minute) { this.minute = k; const g = new Surface(19, 19, 9, 9), hz = hex('#b9c8b0'); clockFace(g, 0, 0, d); for (let i = 0; i < g.d.length; i++) if (g.d[i]) g.d[i] = mix(g.d[i], hz, .055); this.face = g.canvas(); } c.drawImage(this.face, this.clock.x - 9, this.clock.y - 9); }
+    if (!this.opening && this.arr > 2) crackle(c, t, this.mallet.x, this.mallet.y);
     /* flags */
     for (const [n, f0] of this.flags.entries()) { const hoist = this.enter.p(CUE.flags + n * .16, .7); if (!hoist) continue; const f = { ...f0, l: Math.round(f0.l * clamp(hoist * 2 - 1, .15, 1)), y: f0.y + Math.round((1 - smooth(Math.min(1, hoist * 1.6))) * 16) }, r = C[f.c]; for (let i = 0; i < f.l; i++) { const q = Math.round(Math.sin(t * 3.2 - i * .55) * i / f.l * 2), H = 7 - Math.round(i / f.l * 2); if (i > f.l - 4 && 1) { px(f.x + 1 + i, f.y + q, css(r[3]), 1, 2); px(f.x + 1 + i, f.y + q + H - 2, css(r[2]), 1, 2); } else { px(f.x + 1 + i, f.y + q, css(tone(r, 3 + Math.sin(t * 3.2 - i * .55))), 1, H); px(f.x + 1 + i, f.y + q + 3, css(C.cream[4])); } } }
     c.drawImage(this.sailF[23 - Math.floor(t * 2.6) % 24], this.sails.x - 48, this.sails.y - 48);
     c.save(); c.translate(X + wide(.45), 0); this.blast.draw(c, t, this.close, Math.max(Y, this.ceiling ?? Y), true); c.restore();
-    this.storm.draw(c, t); this.folk.keepers(c, t); this.folk.bee(c, t, true); this.folk.phoenix(c, t, true); this.pegasus.draw(c, t, true);
+    this.storm.draw(c, t); this.folk.keepers(c, t); this.folk.bee(c, t, true); this.folk.phoenix(c, t, true); this.pegasus.draw(c, t, true); if (glow) glow.bird(X, t, true, wide(.45));
     for (const a of this.windows) { const q = Math.sin(t * 1.3 + a.x) + Math.sin(t * 3.7 + a.y); if (q > .9) px(a.x, a.y, 'rgba(255,226,150,.2)', a.w, a.h); else if (q < -1.1) px(a.x, a.y, 'rgba(120,60,40,.16)', a.w, a.h); }
     { /* OPEN: the tubes stutter on, then hold, with a rare buzz; blue bulbs chase round the edge */
       const n = this.enter.since(CUE.neon), { x, y } = this.neon, buzz = Math.sin(t * .7) > .985 && hash(Math.floor(t * 18), 7) > .5; if (n >= 0 && !buzz) { const red = n > 1.1 || hash(Math.floor(n * 22), 3) > .5, ring = n < .7 ? 0 : clamp((n - .7) / .6, 0, 1); if (red) { halo(c, x, y, 17, '255,96,84', .55); NEON.forEach((row, j) => { for (let i = 0; i < 15; i++) if (row[i] === '#') px(x - 7 + i, y - 2 + j, '#ff8a78'); }); } for (let i = 0; i < 22 * ring; i++) { const a = i / 22 * 6.283 - 1.57; px(x + Math.round(Math.cos(a) * 8.4), y + Math.round(Math.sin(a) * 4.4), (i + Math.floor(t * 5)) % 3 ? '#4f8cf0' : '#cfe4ff'); } } }
@@ -2475,7 +2542,7 @@ class Scene {
     for (let i = 0; i < 90; i++) { const q = Math.floor(t * 1.4 + hash(i, 5) * 9), x = TOWN.X0 + hash(i, q, 1) * TOWN.W, y = 402 + hash(i, q, 2) * (22 + DEEP); if (x < TOWN.X0 + TOWN.W * this.enter.p(CUE.glints, 1.4)) px(x, y, css(C.water[hash(i, q, 3) > .6 ? 5 : 4]), 2 + hash(i, q, 4) * 6); }
     [[560, 1], [548, 1], [835, -1], [1060, 1]].forEach(([x, d], i) => { const X0 = x + Math.sin(t * .09 + i * .16 + (i > 1 ? i : 0)) * 90, dir = Math.cos(t * .09 + i * .16 + (i > 1 ? i : 0)) > 0 ? 1 : -1, Y0 = 409 + [3, 16, 15, 6][i], p = this.enter.p(CUE.ducks + i * .32, .9); if (!p) return; const fly = p < 1; splash(c, X0, Y0, this.enter.since(CUE.ducks + i * .32 + .75) / .5, 11, 11); if (!fly) px(X0 - 8, Y0 + 1, css(C.water[4]), 14); c.save(); c.translate(Math.round(X0 - dir * 150 * (1 - p)), Math.round(Y0 - 96 * Math.pow(1 - p, 1.5))); c.scale(dir, 1); if (fly) { const w = Math.floor(t * 18) & 1; dot(c, -4, w ? -10 : -3, 5, w ? 5 : 2, '#8c6b51'); } c.drawImage(this.duck, -5, -8); c.restore(); });
     this.folk.sailor(c, t); this.folk.paperBoat(c, t); this.folk.origami(c, t); this.folk.glide(c, t); this.drawFlocks(px, 1); c.drawImage(L.near, TOWN.X0, 0); this.folk.volley?.(c); if (this.arr < CUE.hatch) this.enter.egg(c, t); else this.enter.hatch(c, t); this.drawPuffs(c, px, this.puffs); for (const l of this.leaves) px(l.x, l.y, css(l.c), Math.sin(l.a) > 0 ? 2 : 1, Math.sin(l.a) > 0 ? 1 : 2);
-    c.drawImage(L.front, TOWN.X0, 0); this.folk.grandly?.(c); /* the Latte Supreme yields to no bush */
+    c.drawImage(L.front, TOWN.X0, 0); this.folk.grandly?.(c); if (glow) glow.latte(X, t); /* the Latte Supreme yields to no bush */
     if (this.legends.patch) this.legends.patch.now = this.night.k && this.legends.lit ? this.legends.peekAt(this.legends.patch) : null; if (!this.opening) this.night.over(c, t, !this.running);
   }
   drawFlocks(px, gull) { const t = this.t; for (const f of this.flocks) { if (!!f.gull !== !!gull) continue; for (let i = 0; i < f.n; i++) { let x, y, a = t * (f.big ? 5 : 7) + i * 1.7;
@@ -2535,8 +2602,22 @@ function halo(c, x, y, r, col, a = 1) {
   let im = HALOS[col]; if (!im) { im = HALOS[col] = document.createElement('canvas'); im.width = im.height = 48; const k = im.getContext('2d'); Keep.hold(im, () => { for (let j = 0; j < 48; j++) for (let i = 0; i < 48; i++) { const d = Math.hypot(i - 23.5, j - 23.5) / 24, s = d < .2 ? .75 : d < .42 ? .42 : d < .68 ? .2 : d < 1 ? .08 : 0; if (s) { k.fillStyle = `rgba(${col},${s})`; k.fillRect(i, j, 1, 1); } } }); }
   const o = c.globalCompositeOperation, g = c.globalAlpha; c.globalCompositeOperation = 'lighter'; c.globalAlpha = g * a; c.drawImage(im, x - r, y - r, r * 2, r * 2); c.globalCompositeOperation = o; c.globalAlpha = g;
 }
+/* the same without the steps: light that simply thins out, with no rings in it */
+function haze(c, x, y, r, col, a = 1) {
+  const key = col + '~'; let im = HALOS[key]; if (!im) { im = HALOS[key] = document.createElement('canvas'); im.width = im.height = 48; const k = im.getContext('2d'); Keep.hold(im, () => { for (let j = 0; j < 48; j++) for (let i = 0; i < 48; i++) { const d = Math.hypot(i - 23.5, j - 23.5) / 24; if (d < 1) { k.fillStyle = `rgba(${col},${((1 - d) ** 2 * .8).toFixed(3)})`; k.fillRect(i, j, 1, 1); } } }); }
+  const o = c.globalCompositeOperation, g = c.globalAlpha; c.globalCompositeOperation = 'lighter'; c.globalAlpha = g * a; c.drawImage(im, x - r, y - r, r * 2, r * 2); c.globalCompositeOperation = o; c.globalAlpha = g;
+}
 const dot = (c, x, y, w, h, col) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), w, h); };
 const twinkle = (c, x, y, r, col) => { dot(c, x - r, y, r * 2 + 1, 1, col); dot(c, x, y - r, 1, r * 2 + 1, col); };
+/* the hammer in the treehouse roof never quite discharges: one small arc, now and then two, creeping over its head and handle */
+const MALLET_EDGE = [[-9, 2], [-8.5, -5], [-2, -5], [-2, -17], [2, -17], [2, -5], [8.5, -5], [9, 2]].map(([u, v]) => [u * Math.cos(.42) - v * Math.sin(.42), u * Math.sin(.42) + v * Math.cos(.42)]);
+function crackle(c, t, X, Y) {
+  const O = MALLET_EDGE, seg = O.slice(1).map((p, i) => Math.hypot(p[0] - O[i][0], p[1] - O[i][1])), all = seg.reduce((a, b) => a + b), on = d => { let i = 0; while (i < seg.length - 1 && d > seg[i]) d -= seg[i++]; const u = d / seg[i]; return [lerp(O[i][0], O[i + 1][0], u), lerp(O[i][1], O[i + 1][1], u)]; }, g = c.globalAlpha;
+  for (const n of [0, 1]) { const T = t / (n ? .53 : .37) + n * .4, m = Math.floor(T), q = T - m; if (n && hash(m, 2, 611) < .6) continue; const f = Math.floor(q * 4), len = 8 + hash(m, n, 613) * 6, d = hash(m, n, 612) * (all - len), pts = []; for (let i = 0; i <= 5; i++) { const [a, b] = on(d + len * i / 5), r = Math.hypot(a, b + 5) || 1, o = i % 5 ? hash(m, i + f * 9, 615 + n) * 5.4 - 2 : 0; pts.push([X + a + a / r * o, Y + b + (b + 5) / r * o]); }
+    const path = []; for (let i = 1; i < pts.length; i++) { const [a, b] = pts[i - 1], [x, y] = pts[i], k = Math.ceil(Math.max(Math.abs(x - a), Math.abs(y - b), 1)); for (let j = 0; j < k; j++) path.push([Math.round(lerp(a, x, j / k)), Math.round(lerp(b, y, j / k))]); }
+    c.globalAlpha = g * .85 * (1 - q * .6) * (hash(m, f, 614) > .25 ? 1 : .6); for (const [x, y] of path) { dot(c, x - 1, y, 3, 1, 'rgba(110,185,255,.16)'); dot(c, x, y - 1, 1, 3, 'rgba(110,185,255,.12)'); } for (const [x, y] of path) dot(c, x, y, 1, 1, '#e6f6ff'); }
+  c.globalAlpha = g;
+}
 /* arc welding: flickering blue-white arc, a fountain of sparks, a curl of smoke */
 function weldArc(c, u, seed, size = 1) {
   const f = Math.floor(u * 32), on = hash(f, seed, 61) > .2;
@@ -2989,7 +3070,9 @@ function nightTown(cv, scene) {
   const T = scene.town, h = 300, y0 = 94, g = new Surface(TOWN.W, h, -TOWN.X0, 0), hill = scene.hills; for (let y = 0; y < h; y++) for (let x = 0; x < TOWN.W; x++) { const c = T.d[(y + y0) * TOWN.W + x], on = T.lit[(y + y0) * TOWN.W + x], b = hill.d[(y + y0) * TOWN.W + x]; if (c) g.d[y * TOWN.W + x] = on ? mix(c, C.lit[3], .3) : mix(c, DUSK, .74 - (y > 238 ? .05 : 0)); else if (b) g.d[y * TOWN.W + x] = mix(b, hex('#1b2a33'), .86); }
   for (const a of T.anchors) if (a.on) { const R = a.r || 9, X = a.x + (a.w || 0) / 2, Y = a.y - y0 + (a.h || 0) / 2; for (let j = -R; j <= R; j++) for (let i = -R; i <= R; i++) { const q = Math.hypot(i, j) / R; if (q < 1 && dither(X + i | 0, Y + j | 0) > q * 1.1) g.tint(X + i, Y + j, C.lit[1], .2); } }
   for (let i = 0; i < 150; i++) { const x = TOWN.X0 + hash(i, 1, 9) * TOWN.W | 0, y = hash(i, 2, 9) * 130 | 0; if (!g.get(x, y)) { g.p(x, y, hash(i, 3) > .7 ? C.cream[4] : C.slate[2]); if (hash(i, 3) > .93) [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([a, b]) => g.p(x + a, y + b, C.slate[2])); } }
-  const fit = () => { const w = scene.w; const k = fitCanvas(cv, w, h, scene.s), x = cv.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(im, -(Math.round(scene.centre - w / 2) - TOWN.X0) * k, 0, im.width * k, h * k); }, im = g.canvas(); return () => Keep.hold(cv, fit);
+  const fit = () => { const w = scene.w; const k = fitCanvas(cv, w, h, scene.s), x = cv.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(im, -(Math.round(scene.centre - w / 2) - TOWN.X0) * k, 0, im.width * k, h * k);
+    /* both clocks lit from behind, the castle's still telling the real time */ const N = scene.night, left = Math.round(scene.centre - w / 2); x.setTransform(k, 0, 0, k, -left * k, -y0 * k); for (const [im, a, R] of [[N.dial(), scene.clock, 24], [N.small ??= N.schoolDial(), scene.schoolClock, 14]]) { haze(x, a.x, a.y, R, '255,214,130', .6); x.drawImage(im, a.x - (im.width >> 1), a.y - (im.height >> 1)); } x.setTransform(1, 0, 0, 1, 0, 0); }, im = g.canvas(), show = () => { minute = new Date().getMinutes(); Keep.hold(cv, fit); };
+  let minute; setInterval(() => { if (minute !== undefined && !document.hidden && new Date().getMinutes() !== minute) show(); }, 5000); return show;
 }
 
 /* ==========================================================================
@@ -3610,8 +3693,9 @@ let wait = 0; addEventListener('resize', () => { cancelAnimationFrame(wait); wai
   const show = () => { skySwitch(pic.getContext('2d'), N.k); fall.hidden = !N.k; fall.style.opacity = N.k; bankBack.dusk = bankFront.dusk = N.k; if (pageTop) dress(); if (!laid) return; if (!scene.running) scene.draw(); places.forEach(p => { if (p.W && (N.k === N.goal || p.cv.getBoundingClientRect().bottom > 0 && p.cv.getBoundingClientRect().top < innerHeight)) p.draw(p.t || 3); }); };
   const step = n => { const more = N.tick(Math.min(.05, (n - last) / 1000)); last = n; if (N.p !== busy) { busy = N.p; show(); } if (more) requestAnimationFrame(step); else { on = false; document.body.classList.remove('turning'); } }; let on = false;
   scene.relight = () => { if (!on && N.turning) { on = true; last = performance.now(); requestAnimationFrame(step); } }; /* the lamps wait for the town to be built again */
-  const turn = (v, now) => { N.goal = +v; b.setAttribute('aria-checked', !!v); document.body.classList.toggle('dusk', !!v); document.body.classList.toggle('turning', !now); if (now) { N.p = N.k = +v; N.on = scene.opening ? 0 : +v; busy = N.p; show(); } scene.relight(); };
+  const turn = (v, now) => { N.goal = +v; b.setAttribute('aria-checked', !!v); document.body.classList.toggle('dusk', !!v); document.body.classList.toggle('turning', !now); if (now) { N.p = N.k = +v; N.on = N.bell = scene.opening ? 0 : +v; busy = N.p; show(); } scene.relight(); };
   b.addEventListener('click', () => { const v = !N.goal; turn(v, calm.matches); try { localStorage.setItem('rf-dark', v ? '1' : ''); } catch { /* not remembered, that is all */ } });
+  /* the night is got ready while nothing else is going on, so that the first click answers at once */ const warm = () => { if (scene.opening) setTimeout(warm, 1200); else (window.requestIdleCallback ?? setTimeout)(() => { N.prepare(); N.dial(); N.small ??= N.schoolDial(); }); }; setTimeout(warm, 1200);
   let kept = ''; try { kept = localStorage.getItem('rf-dark'); } catch { /* same */ } turn(kept === '1', true); Keep.watch(pic); Keep.after.push(show); }
 const bar = () => $('.nav').classList.toggle('low', scrollY > 70); addEventListener('scroll', bar, { passive: true }); bar();
 }

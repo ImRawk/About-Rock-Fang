@@ -1798,7 +1798,8 @@ class Folk {
    `scene.arr` is seconds since the opening began (Infinity when the show was skipped, so
    everybody is simply there). Nothing fades in: each has an entrance of its own.
    ========================================================================== */
-const CUE = { live: 4.55, done: 11, flags: 4.6, falls: 4.6, birds: 4.6, glints: 4.7, forge: 4.75, laundry: 4.9, fountain: 4.8, lamp: 5, neon: 5.3, ostrich: 6.6, norse: 6.4, bowEnds: 4.55, pot: 4.85, leprechaun: 5, tiger: 5.55, duel: 6.35, pegasus: 4.9, dancer: 7, egg: 4.8, crack: 6.1, hatch: 7.2, bee: 6.3, burrow: 5.7, barrel: 6.5, paper: 6.2, swan: 5.6, penguin: 6.1, ducks: 5.3, hens: 5.1, cat: 6.2, still: [5.2, 5.7, 6], walkers: [4.9, 5.35, 5.6, 5.9, 6.2, 6.6, 7, 7.4] };
+/* the living town moves in while it is still being built: each cue comes just after whatever that character stands on is up */
+const CUE = { live: 4.4, done: 8.5, flags: 3.7, falls: 3.5, birds: 3, glints: 3.3, forge: 2.4, laundry: 2.9, fountain: 3.45, lamp: 2.6, neon: 3, ostrich: 3, norse: 2.5, bowEnds: 4, pot: 4.05, leprechaun: 4, tiger: 4.25, duel: 5.05, pegasus: 2.4, dancer: 3.3, egg: 3.05, crack: 4.2, hatch: 4.75, bee: 3.4, burrow: 2.7, barrel: 3, paper: 3, swan: 2.8, penguin: 3.2, ducks: 3, hens: 2.8, cat: 3.4, still: [2.9, 3.1, 2.7], walkers: [2.3, 2.7, 3.3, 2.5, 2.9, 2.6, 3.45, 3.1] };
 const splash = (c, x, y, q, n = 14, w = 16) => { if (q <= 0 || q >= 1) return; for (let i = 0; i < n; i++) { const a = -Math.PI * (.12 + .76 * i / (n - 1)), v = .6 + hash(i, n, 101) * .6; dot(c, x + Math.cos(a) * w * q * v, y + Math.sin(a) * w * 1.5 * q * v + q * q * w * 1.5, q < .5 ? 2 : 1, 2, i % 3 ? '#c4dcca' : '#fbf7ea'); } dot(c, x - w * q, y, Math.round(w * 2 * q), 1, 'rgba(251,247,234,.7)'); };
 const dust = (c, x, y, q, w = 14) => { if (q <= 0 || q >= 1) return; for (let i = 0; i < 9; i++) { const s = i & 1 ? 1 : -1, R = 1 + 3 * (1 - q) * hash(i, 1, 102) | 0; dot(c, x + s * (3 + q * w * hash(i, 2, 102)) - R / 2, y - q * 6 * hash(i, 3, 102) - R, R + 1, R + 1, `rgba(244,234,214,${(.85 * (1 - q)).toFixed(2)})`); } };
 const EGG = (() => { let im; return () => { if (im) return im; const g = new Surface(18, 22, 9, 19); for (let y = -16; y <= 0; y++) { const v = (y + 7) / 8.6, w = 6.4 * Math.sqrt(Math.max(0, 1 - v * v)) * (y < -7 ? .93 : 1); for (let x = -Math.round(w); x <= w; x++) g.p(x, y, tone(C.amber, 4.3 - x / 6 * 1.2 - v * .7 + (noise(x / 2 + 5, y / 2, 31) > .62 ? -2.2 : 0))); } return im = g.outline(.8).canvas(); }; })();
@@ -1849,7 +1850,7 @@ class Arrivals {
    4e · LEGENDS — Sun Wukong and his gold-banded staff, near and far; two arguing physicists;
    the constellations (a charging Taurus, and the hammer that rebuilds the town)
    ========================================================================== */
-Object.assign(CUE, { cudgel: 4.7, hammer: 5.1, taurus: 5.5, monkey: 7.3, beam: 6.9, orchard: 7.6 });
+Object.assign(CUE, { cudgel: 3.1, hammer: 3.4, taurus: 3.7, monkey: 4, beam: 3.6, orchard: 3.7 });
 const APE = ramp('2b171c 4a2622 6b3828 8c5032 ad6e40 cf9a62'), APEFACE = ramp('8a4a3c b86a50 dc9470 f0b48c fad0a8 ffe6c8'), KILT = ramp('8a3a14 c25a18 ee8420 ffa534 ffc45c ffe29a');
 /* the staff: red lacquer, gold ends, a bright ring where they meet. u runs 0 → 1 along it, v = 0 lit side, 1 shaded */
 const staffTone = (u, v) => { const e = Math.min(u, 1 - u); return e < .167 ? (v ? '#d96f10' : '#ffba00') : e < .2 ? (v ? '#f5bf08' : '#fff133') : v ? '#b80f04' : '#d91a04'; };
@@ -2090,7 +2091,7 @@ class Legends {
    A fighter's own space: 0,0 is his middle, feet at y = 12, facing right. BEATS holds where both
    are at each moment; everything else (facing, limbs, trails, weapons) is worked out from it.
    ========================================================================== */
-CUE.sticks = 7;
+CUE.sticks = 4;
 const STICKS = { every: 86, first: 24, lasts: 38.7 }, BLUE = ['#2f86ff', '#a9d2ff', '#0f2a6b', '70,150,255'], YELLOW = ['#ffd21c', '#fff3a8', '#7a4d00', '255,214,60'];
 /* time, blue x y, yellow x y */
 const BEATS = [
@@ -2343,7 +2344,7 @@ class Night {
     c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'destination-in'; c.drawImage(m, 0, 0);
     /* behind everything, nearest first: moon, stars, night, and whatever is left of the day */
     c.globalCompositeOperation = 'destination-over'; c.setTransform(1, 0, 0, 1, -X, -Y); this.heavens(c, t, still); c.globalAlpha = 1; if (k < 1) for (let i = 0; i < w; i += 8) c.drawImage(S.L.sky, X + i, -HIGH);
-    c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; if (!S.opening || S.opening.u > SHOW.reveal) S.legends.sky(c, t); if (on > .5) this.alive(c, t, still); if (!S.opening && this.embers) { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = k; c.drawImage(this.embers, 0, 0);
+    c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; S.legends.sky(c, S.opening ? S.opening.then : t); if (on > .5) this.alive(c, t, still); if (!S.opening && this.embers) { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = k; c.drawImage(this.embers, 0, 0);
       /* the two clocks are lit from behind. The castle's is the first light on, at once, before it is even dark, and the last to go; the school's comes and goes with the windows round it */ c.setTransform(1, 0, 0, 1, -X, -Y); for (const [a, im, r, q] of [[S.clock, this.dial(), 27, this.bell], [S.schoolClock, this.schoolDial(), 15, clamp((on * 660 - Math.abs(S.schoolClock.x - TOWN.cx) - 17) / 20, 0, 1) * k]]) { if (!q) continue; c.globalAlpha = q; halo(c, a.x, a.y, r, '255,214,130', a === S.clock ? .75 : .7); c.drawImage(im, a.x - (im.width >> 1), a.y - (im.height >> 1)); } c.globalAlpha = 1; } c.restore();
   }
   /* The things that shine by themselves: rainbow, clock, dragons' eyes, phoenix, lightning, Latte Supreme.
@@ -2482,9 +2483,12 @@ class Scene {
   steer() {
     if (this.close || !this.base) return; const keep = [[...this.legends.home, 46, 46], [...this.legends.mallet, 46, 44]]; keep[0][0] -= 4; for (const k of this.clouds) { k.y0 ??= k.y; k.half ??= (k.im.width - 8) / 2; let dy = 0; const cx = k.x - k.ox + k.im.width / 2; for (const [x, y, rx, ry] of keep) { const up = y - ry - (x > 1000 ? 18 : 6) /* room for raised horns */ - k.y0, down = y + ry + k.oy - k.y0; if (up >= 0 || down <= 0) continue; const near = 1 - smooth((Math.abs(cx - x) - k.half - rx) / 110), d = Math.abs(up) < Math.abs(down) * 1.4 ? up : down; dy += d * near; } let Y = k.y0 + dy; const dusk = this.night.k; if (dusk) { /* after dark they sail over the top of the moon */ const [mx, my] = this.night.berth, bottom = Y - k.oy + k.im.height; if (bottom > my - 23 && k.y0 - k.oy < my + 60) Y -= (bottom - my + 23) * (1 - smooth((Math.abs(cx - mx) - k.half - 24) / 90)) * dusk; } k.y = Math.round(Y); }
   }
+  stroll(dt) {
+    for (const [i, w] of this.walkers.entries()) { if (this.arr < CUE.walkers[i] + 1.4) continue; if (w.rest > 0) { w.rest -= dt; continue; } w.x += w.dir * w.v * dt; if (w.x > w.b && w.dir > 0 || w.x < w.a && w.dir < 0) { w.dir *= -1; w.rest = 2 + Math.random() * 4; } else if (Math.random() < dt * .05) w.rest = 1.5 + Math.random() * 4; }
+  }
   step(dt) {
     this.t += dt; for (const c of this.clouds) { c.x += c.v * dt * 1.6; if (c.x > TOWN.X1 + 120) c.x = TOWN.X0 - 120; } this.steer();
-    for (const [i, w] of this.walkers.entries()) { if (this.arr < CUE.walkers[i] + 1.4) continue; if (w.rest > 0) { w.rest -= dt; continue; } w.x += w.dir * w.v * dt; if (w.x > w.b && w.dir > 0 || w.x < w.a && w.dir < 0) { w.dir *= -1; w.rest = 2 + Math.random() * 4; } else if (Math.random() < dt * .05) w.rest = 1.5 + Math.random() * 4; }
+    this.stroll(dt);
     this.smoke.forEach((s, i) => { s.k = (s.k ?? hash(i, 3) * 2) - dt; if (s.k < 0) { s.k = .75 + hash(i, this.t | 0) * .5; this.puffs.push({ x: s.x, y: s.y, a: 0, r: hash(i, this.t * 7 | 0) }); } });
     for (const p of this.puffs) { p.a += dt; p.y -= dt * 5.5; p.x += dt * (1.6 + p.a * .7) + Math.sin(this.t + p.r * 9) * .04; } this.puffs = this.puffs.filter(p => p.a < 6.5);
     if (this.leaves.length < 7 && Math.random() < dt * .5) { const q = [[318, 290], [623, 296], [1184, 290]][Math.random() * 3 | 0]; this.leaves.push({ x: q[0] + Math.random() * 26 - 13, y: q[1], a: Math.random() * 6, c: Math.random() < .6 ? C.amber[3] : C.leaf[4] }); }
@@ -2527,15 +2531,22 @@ class Scene {
     c.translate(-X, 0); if (!this.night.k) this.legends.sky(c, t); /* by night the constellations shine by themselves */ this.drawFlocks(px, 0);
     for (const b of this.birds) { const u = Math.sin(b.a) > 0 ? -1 : 1, col = '#4a4a5e'; px(b.x - 2, b.y + u, col, 2); px(b.x, b.y, col); px(b.x + 1, b.y + u, col, 2); }
     const fl = Math.round(Math.sin(t * .7) * 1.6); const [hx, hy] = this.perch(); /* high above the sails, clear of the menu */ c.drawImage(L.ch, ...(this.aloft = [hx - L.cloudhouse.ox, hy + fl - L.cloudhouse.oy]));
-    if (this.arr > 6) this.drawPuffs(c, px, [{ x: hx + 11, y: hy - 52 + fl, a: (t * .8) % 6, r: .3 }, { x: hx + 11, y: hy - 52 + fl, a: (t * .8 + 2) % 6, r: .6 }, { x: hx + 11, y: hy - 52 + fl, a: (t * .8 + 4) % 6, r: .1 }].filter(p => p.a < (this.arr - 6) * .8).map(p => ({ ...p, x: p.x + p.a * 2, y: p.y - p.a * 4 })));
+    if (this.arr > 5) this.drawPuffs(c, px, [{ x: hx + 11, y: hy - 52 + fl, a: (t * .8) % 6, r: .3 }, { x: hx + 11, y: hy - 52 + fl, a: (t * .8 + 2) % 6, r: .6 }, { x: hx + 11, y: hy - 52 + fl, a: (t * .8 + 4) % 6, r: .1 }].filter(p => p.a < (this.arr - 5) * .8).map(p => ({ ...p, x: p.x + p.a * 2, y: p.y - p.a * 4 })));
     this.pegasus.draw(c, t, false); this.folk.bee(c, t, false); this.folk.phoenix(c, t, false); if (glow) glow.bird(X, t, false);
     c.drawImage(L.town, TOWN.X0, 0); { const d = new Date(), k = d.getHours() * 60 + d.getMinutes(); if (k !== this.minute) { this.minute = k; const g = new Surface(19, 19, 9, 9), hz = hex('#b9c8b0'); clockFace(g, 0, 0, d); for (let i = 0; i < g.d.length; i++) if (g.d[i]) g.d[i] = mix(g.d[i], hz, .055); this.face = g.canvas(); const { x, y } = this.schoolClock; this.schoolFace = smallFace(this.town.d[(y - 2) * TOWN.W + x - 2 - TOWN.X0]).canvas(); } c.drawImage(this.face, this.clock.x - 9, this.clock.y - 9); c.drawImage(this.schoolFace, this.schoolClock.x - 5, this.schoolClock.y - 5); }
     if (!this.opening && this.arr > 2) crackle(c, t, this.mallet.x, this.mallet.y);
+    this.life(c, t, px, X, Y, wide, glow);
+    c.drawImage(L.front, TOWN.X0, 0); this.folk.grandly?.(c); if (glow) glow.latte(X, t); /* the Latte Supreme yields to no bush */
+    if (this.legends.patch) this.legends.patch.now = this.night.k && this.legends.lit ? this.legends.peekAt(this.legends.patch) : null; if (!this.opening) this.night.over(c, t, !this.running);
+  }
+  /* everybody who lives here, from the flags down to the boats on the canal. show: set while the town is still going up, and draws whatever already stands in front of them */
+  life(c, t, px, X, Y, wide, glow, show) {
+    const { L } = this;
     /* flags */
     for (const [n, f0] of this.flags.entries()) { const hoist = this.enter.p(CUE.flags + n * .16, .7); if (!hoist) continue; const f = { ...f0, l: Math.round(f0.l * clamp(hoist * 2 - 1, .15, 1)), y: f0.y + Math.round((1 - smooth(Math.min(1, hoist * 1.6))) * 16) }, r = C[f.c]; for (let i = 0; i < f.l; i++) { const q = Math.round(Math.sin(t * 3.2 - i * .55) * i / f.l * 2), H = 7 - Math.round(i / f.l * 2); if (i > f.l - 4 && 1) { px(f.x + 1 + i, f.y + q, css(r[3]), 1, 2); px(f.x + 1 + i, f.y + q + H - 2, css(r[2]), 1, 2); } else { px(f.x + 1 + i, f.y + q, css(tone(r, 3 + Math.sin(t * 3.2 - i * .55))), 1, H); px(f.x + 1 + i, f.y + q + 3, css(C.cream[4])); } } }
-    c.drawImage(this.sailF[23 - Math.floor(t * 2.6) % 24], this.sails.x - 48, this.sails.y - 48);
-    c.save(); c.translate(X + wide(.45), 0); this.blast.draw(c, t, this.close, Math.max(Y, this.ceiling ?? Y), true); c.restore();
-    this.storm.draw(c, t); this.folk.keepers(c, t); this.folk.bee(c, t, true); this.folk.phoenix(c, t, true); this.pegasus.draw(c, t, true); if (glow) glow.bird(X, t, true, wide(.45));
+    if (!show) c.drawImage(this.sailF[23 - Math.floor(t * 2.6) % 24], this.sails.x - 48, this.sails.y - 48);
+    if (!show) { c.save(); c.translate(X + wide(.45), 0); this.blast.draw(c, t, this.close, Math.max(Y, this.ceiling ?? Y), true); c.restore(); }
+    if (!show) { this.storm.draw(c, t); this.folk.keepers(c, t); } this.folk.bee(c, t, true); this.folk.phoenix(c, t, true); this.pegasus.draw(c, t, true); if (glow) glow.bird(X, t, true, wide(.45));
     for (const a of this.windows) { const q = Math.sin(t * 1.3 + a.x) + Math.sin(t * 3.7 + a.y); if (q > .9) px(a.x, a.y, 'rgba(255,226,150,.2)', a.w, a.h); else if (q < -1.1) px(a.x, a.y, 'rgba(120,60,40,.16)', a.w, a.h); }
     { /* OPEN: the tubes stutter on, then hold, with a rare buzz; blue bulbs chase round the edge */
       const n = this.enter.since(CUE.neon), { x, y } = this.neon, buzz = Math.sin(t * .7) > .985 && hash(Math.floor(t * 18), 7) > .5; if (n >= 0 && !buzz) { const red = n > 1.1 || hash(Math.floor(n * 22), 3) > .5, ring = n < .7 ? 0 : clamp((n - .7) / .6, 0, 1); if (red) { halo(c, x, y, 17, '255,96,84', .55); NEON.forEach((row, j) => { for (let i = 0; i < 15; i++) if (row[i] === '#') px(x - 7 + i, y - 2 + j, '#ff8a78'); }); } for (let i = 0; i < 22 * ring; i++) { const a = i / 22 * 6.283 - 1.57; px(x + Math.round(Math.cos(a) * 8.4), y + Math.round(Math.sin(a) * 4.4), (i + Math.floor(t * 5)) % 3 ? '#4f8cf0' : '#cfe4ff'); } } }
@@ -2553,9 +2564,7 @@ class Scene {
     this.folk.jogger(c, t, w => this.walkerY(w)); this.folk.dancer(c, t, w => this.walkerY(w)); this.folk.trumpeter(c, t, w => this.walkerY(w)); this.folk.turkey(c, t, w => this.walkerY(w)); this.legends.rivals(c, t, w => this.walkerY(w)); this.legends.wukong(c, t, w => this.walkerY(w)); this.sticks.haze(c); this.sticks.draw(c, t, w => this.walkerY(w));
     for (let i = 0; i < 90; i++) { const q = Math.floor(t * 1.4 + hash(i, 5) * 9), x = TOWN.X0 + hash(i, q, 1) * TOWN.W, y = 402 + hash(i, q, 2) * (22 + DEEP); if (x < TOWN.X0 + TOWN.W * this.enter.p(CUE.glints, 1.4)) px(x, y, css(C.water[hash(i, q, 3) > .6 ? 5 : 4]), 2 + hash(i, q, 4) * 6); }
     [[560, 1], [548, 1], [835, -1], [1060, 1]].forEach(([x, d], i) => { const X0 = x + Math.sin(t * .09 + i * .16 + (i > 1 ? i : 0)) * 90, dir = Math.cos(t * .09 + i * .16 + (i > 1 ? i : 0)) > 0 ? 1 : -1, Y0 = 409 + [3, 16, 15, 6][i], p = this.enter.p(CUE.ducks + i * .32, .9); if (!p) return; const fly = p < 1; splash(c, X0, Y0, this.enter.since(CUE.ducks + i * .32 + .75) / .5, 11, 11); if (!fly) px(X0 - 8, Y0 + 1, css(C.water[4]), 14); c.save(); c.translate(Math.round(X0 - dir * 150 * (1 - p)), Math.round(Y0 - 96 * Math.pow(1 - p, 1.5))); c.scale(dir, 1); if (fly) { const w = Math.floor(t * 18) & 1; dot(c, -4, w ? -10 : -3, 5, w ? 5 : 2, '#8c6b51'); } c.drawImage(this.duck, -5, -8); c.restore(); });
-    this.folk.sailor(c, t); this.folk.paperBoat(c, t); this.folk.origami(c, t); this.folk.glide(c, t); this.drawFlocks(px, 1); c.drawImage(L.near, TOWN.X0, 0); this.folk.volley?.(c); if (this.arr < CUE.hatch) this.enter.egg(c, t); else this.enter.hatch(c, t); this.drawPuffs(c, px, this.puffs); for (const l of this.leaves) px(l.x, l.y, css(l.c), Math.sin(l.a) > 0 ? 2 : 1, Math.sin(l.a) > 0 ? 1 : 2);
-    c.drawImage(L.front, TOWN.X0, 0); this.folk.grandly?.(c); if (glow) glow.latte(X, t); /* the Latte Supreme yields to no bush */
-    if (this.legends.patch) this.legends.patch.now = this.night.k && this.legends.lit ? this.legends.peekAt(this.legends.patch) : null; if (!this.opening) this.night.over(c, t, !this.running);
+    this.folk.sailor(c, t); this.folk.paperBoat(c, t); this.folk.origami(c, t); this.folk.glide(c, t); this.drawFlocks(px, 1); if (show) show(); else c.drawImage(L.near, TOWN.X0, 0); this.folk.volley?.(c); if (this.arr < CUE.hatch) this.enter.egg(c, t); else this.enter.hatch(c, t); this.drawPuffs(c, px, this.puffs); for (const l of this.leaves) px(l.x, l.y, css(l.c), Math.sin(l.a) > 0 ? 2 : 1, Math.sin(l.a) > 0 ? 1 : 2);
   }
   drawFlocks(px, gull) { const t = this.t; for (const f of this.flocks) { if (!!f.gull !== !!gull) continue; for (let i = 0; i < f.n; i++) { let x, y, a = t * (f.big ? 5 : 7) + i * 1.7;
       if (f.ring) { const th = t * f.v + i / f.n * 6.28 + hash(i, f.n) * .7; x = f.x + Math.cos(th) * f.rx * (.75 + hash(i, 3) * .4); y = f.y + Math.sin(th) * f.ry + (hash(i, 5) - .5) * 14; }
@@ -2815,7 +2824,10 @@ class Opening {
   }
   /* run it again from bare land; rate below 1 is slow motion */
   restart(rate) { const D = this.scene.dragon; this.u = 0; this.rate = rate; this.planned = false; for (const q of this.sky) { delete q.n; q.at = -9; q.dur = 1; } for (const l of [this.sites, this.bits]) for (const b of l) b.top = undefined; this.haul.to = D.enter + ((((this.scene.t * DRAGON_SPEED + D.start) % D.lap) + D.lap) % D.lap | 0); }
-  tick(dt) { dt *= this.rate * PACE; this.u += dt; if (this.u > CUE.live) this.scene.step(Math.min(dt, this.u - CUE.live)); return this.u >= SHOW.length; }
+  /* the clock the residents keep. The scene's own stands still until it takes over, so they are run in from just before that moment and nobody jumps */
+  get then() { return this.scene.t - Math.max(0, CUE.live - this.u); }
+  among(f) { const S = this.scene, t = S.t; S.t = this.then; try { f(S.t); } finally { S.t = t; } }
+  tick(dt) { dt *= this.rate * PACE; this.u += dt; if (this.u <= CUE.live) this.scene.stroll(dt); if (this.u > CUE.live) this.scene.step(Math.min(dt, this.u - CUE.live)); return this.u >= SHOW.length; }
   /* how far the title still has to drift, 1 → 0 */
   get drift() { const [a, b] = SHOW.title, p = clamp((this.u - a) / (b - a), 0, 1); return Math.pow(1 - p, 2.6); }
   frame() {
@@ -2825,12 +2837,14 @@ class Opening {
   }
   build(c, w, h) {
     const { scene: S, u } = this, L = S.L, X = S.left, Y = TOWN.H - h; c.imageSmoothingEnabled = false; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, w, h); c.setTransform(1, 0, 0, 1, 0, -Y); if (!S.night.k) for (let i = 0; i < w; i += 8) c.drawImage(L.sky, i, -HIGH); c.translate(-X, 0);
+    const px = (x, y, col, a = 1, b = 1) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), a, b); }; if (u > CUE.cudgel) this.among(() => S.legends.cudgel(c));
     if (!this.planned) this.planSky(); for (const q of this.sky) this.paintCloud(c, q);
-    const lizard = front => { if (u > 2.3) this.haul.D.pair(c, S.t + (Math.min(u, SHOW.reveal) - SHOW.reveal) * 4, front, this.head | 0); }; lizard(false); const B = this.backdrop, made = u >= BACKDROP.end; if (made) { c.drawImage(L.peaks, TOWN.X0, 0); c.drawImage(L.ridges, TOWN.X0, 0); } else B.range(c); if (u > 3.3) { c.save(); c.beginPath(); c.rect(DUEL.x - 66, 90, 132 * smooth((u - 3.3) / .7), 90); c.clip(); S.duel.drawBow(c); c.restore(); } if (made) c.drawImage(L.hills, TOWN.X0, 0); else B.hills(c); { const near = 1 - this.job(3.9, 4.35); if (near > 0) { c.globalAlpha = near; lizard(false); c.globalAlpha = 1; } } lizard(true); /* in front of the peaks while hauled, then it slips in among them */
+    const lizard = front => { if (u > 2.3) this.haul.D.pair(c, S.t + (Math.min(u, SHOW.reveal) - SHOW.reveal) * 4, front, this.head | 0); }; lizard(false); const B = this.backdrop, made = u >= BACKDROP.end; if (made) { c.drawImage(L.peaks, TOWN.X0, 0); c.drawImage(L.ridges, TOWN.X0, 0); } else B.range(c); if (u > 3.3) { c.save(); c.beginPath(); c.rect(DUEL.x - 66, 90, 132 * smooth((u - 3.3) / .7), 90); c.clip(); S.duel.drawBow(c); c.restore(); } if (made) c.drawImage(L.hills, TOWN.X0, 0); else B.hills(c); { const near = 1 - this.job(3.9, 4.35); if (near > 0) { c.globalAlpha = near; lizard(false); c.globalAlpha = 1; } } if (u >= CUE.bowEnds) this.among(t => S.duel.draw(c, t)); lizard(true); /* in front of the peaks while hauled, then it slips in among them */
     { const p = clamp((u - 2.9) / .8, 0, 1); if (p > 0) { const [x, y] = S.perch(); c.drawImage(L.ch, x - L.cloudhouse.ox, Math.round(y - (1 - springy(p)) * 150) + Math.round(Math.sin(S.t * .7) * 1.6) - L.cloudhouse.oy); } }
+    this.among(t => { if (!S.night.k) S.legends.sky(c, t); if (u > CUE.birds) S.drawFlocks(px, 0); S.pegasus.draw(c, t, false); S.folk.bee(c, t, false); S.folk.phoenix(c, t, false); });
     if (made) c.drawImage(this.wild, TOWN.X0, 0); else B.thicket(c); this.pave(c);
     for (const b of this.bits) if (b.slabs) this.raise(c, b); else this.pop(c, b); this.settle(c);
-    if (u > 3.25) S.folk.keepers(c, S.t, springy(this.job(3.25, 3.7))); this.rotor(c); B.surge(c); if (this.laid < 40 && B.flood) c.drawImage(L.front, 560 - TOWN.X0, 400, 76, TOWN.H - 400, 652, 400, 76, TOWN.H - 400); /* the bank is unbroken until the bridge lands on it */ c.drawImage(L.front, TOWN.X0, 0);
+    if (u > 3.25) S.folk.keepers(c, S.t, springy(this.job(3.25, 3.7))); this.rotor(c); B.surge(c); if (u > 2.2) this.among(t => S.life(c, t, px, X, Y, null, null, () => { if (u > 3.7) { c.drawImage(L.near, TOWN.X0, 0); return; } for (const b of this.bits) if (b.y >= 382 && !b.slabs && u >= b.at + b.dur) c.drawImage(b.im, b.x + b.dx, b.y + b.dy); const h = Math.min(TOWN.H - 379, Math.floor(this.laid - BRIDGE.settle)); if (h > 0) c.drawImage(this.deck, 640 - TOWN.X0, 379, 100, h, 640, 379, 100, h); })); if (this.laid < 40 && B.flood) c.drawImage(L.front, 560 - TOWN.X0, 400, 76, TOWN.H - 400, 652, 400, 76, TOWN.H - 400); /* the bank is unbroken until the bridge lands on it */ c.drawImage(L.front, TOWN.X0, 0);
   }
   /* the bridge, the ramp and the road are one long job at one gathering pace: how far it has got, in rows of the picture, from the edge of the plaza */
   get laid() { const q = this.job(BRIDGE.from, BRIDGE.to); return q * q * (TOWN.H - 379 + BRIDGE.settle + (this.beyond ?? 700)); }
@@ -3796,7 +3810,7 @@ const rebuild = $('#rebuild');
 const hang = () => { const L = scene.legends, s = scene.s, [x, y] = L.mallet, d = Math.max(48, 74 * s * (scene.close ? .72 : 1)); Object.assign(rebuild.style, { width: d + 'px', height: d + 'px', left: (x - scene.left) * s - d / 2 + 'px', top: (y - TOWN.H + scene.h) * s - d / 2 + 'px' }); };
 for (const [on, off] of [['pointerenter', 'pointerleave'], ['focus', 'blur']]) { rebuild.addEventListener(on, () => { scene.legends.hot = 1; }); rebuild.addEventListener(off, () => { scene.legends.hot = 0; }); }
 rebuild.addEventListener('click', () => { if (scene.opening || scene.legends.pressed) return; const L = scene.legends; L.pressed = 1; L.swing = scene.t; setTimeout(() => { L.pressed = L.hot = 0; L.swing = -9; rebuild.blur(); writers.gone = false; writers.key = ''; scene.replay(1 / 3); }, 420); });
-scene.after = t => { bankBack.draw(t); bankFront.draw(t); drift(); const off = scene.arr < CUE.hammer + 1; if (rebuild.hidden !== off) rebuild.hidden = off; };
+scene.after = t => { bankBack.draw(t); bankFront.draw(t); drift(); const off = !!scene.opening || scene.arr < CUE.hammer + 1; if (rebuild.hidden !== off) rebuild.hidden = off; };
 function drawTitle() {
   const s = scene.s, box = $('.title'), pad = Math.round(Math.max(innerWidth * .05, 20)), top = box.offsetTop, sky = (197 - TOWN.H + scene.base) * s - top, room = (654 - Math.round((scene.close ? 586 : scene.centre) - scene.w / 2)) * s - pad;
   box.style.left = pad + 'px'; 

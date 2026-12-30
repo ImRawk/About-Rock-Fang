@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rock Fang</title>
-<meta name="claude:search" content="A personal portfolio site that opens on a wide, animated pixel-art fantasy town banner with a castle, windmill, market, inn and canal, backed by mountains, waterfalls and giant mushrooms. A switch turns the town from day to night. Below it a red question mark hops down a winding road from afternoon to night, past About, Experience, Projects (blueprints that unroll) and Contact.">
+<meta name="claude:search" content="A personal portfolio site that opens on a wide, animated pixel-art fantasy town banner with a castle, windmill, market, inn and canal, backed by mountains, waterfalls and giant mushrooms. A switch turns the town from day to night. Below it a little Spartan walks down a winding road from afternoon to night, past About, Experience, Projects (blueprints that unroll) and Contact.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 /* Rock Fang Display: derived from Almendra Bold by Ana Sanfelippo, SIL Open Font License 1.1 */
@@ -25,7 +25,7 @@
   --body: "Alegreya Sans", "Gill Sans", "Trebuchet MS", sans-serif;
   --gutter: max(5vw, 20px);
   --gap: clamp(300px, 27vw, 430px);
-  --mid: clamp(90px, 9vw, 140px); /* where the road runs between words and picture */
+  --mid: clamp(124px, 9vw, 140px); /* where the road runs between words and picture */
 }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 110px; background: var(--ground); }
@@ -3661,52 +3661,77 @@ class Place {
   }
 }
 
-/* ---------- the guide: a small grey cat under a traffic cone ---------- */
-const TOM = { k: hex('#14151c'), d: hex('#666b78'), a: hex('#8b909d'), b: hex('#aeb3bf'), n: hex('#2b2d38'), e: hex('#3fe0fa'), E: hex('#c9f8ff'), t: hex('#18a39d'), T: hex('#0f7a78'), o: hex('#ff7a1f'), O: hex('#d9540f'), h: hex('#ffa24f'), w: hex('#ffffff'), W: hex('#d8dbe4') };
-/* drawn from rounded parts, each with its own outline, at the road's own pixel size.
-   pose: 0–11 round the walk, 12 sitting, 13 cone hopping up in greeting, 14 blink; k: tail tip */
-const STEPS = 12;
-function coneCat(pose, k) {
-  const g = new Surface(64, 72, 14, 60), walk = pose < STEPS, a = pose / STEPS * 6.283, bob = walk ? Math.round(Math.cos(a * 2) * .9) : 0;
-  const part = (fn, ink = TOM.k) => { const p = new Surface(64, 72, 14, 60); fn(p); const d = p.d.slice(), W = 64; for (let y = 1; y < 71; y++) for (let x = 1; x < 63; x++) { const i = y * W + x; if (!d[i] && (d[i - 1] || d[i + 1] || d[i - W] || d[i + W])) p.d[i] = ink; } g.blit(p, 0, 0); };
-  const fur = (x, y, u, v) => { const l = v * .75 + u * .45; return l < -.62 ? TOM.b : l > .5 ? TOM.d : TOM.a; }, dark = (x, y, u, v) => v < -.45 ? TOM.a : TOM.d, tube = (p, P, R, col) => { for (let n = 0; n < P.length - 1; n++) for (let i = 0; i <= 6; i++) { const q = i / 6; p.disc(lerp(P[n][0], P[n + 1][0], q), lerp(P[n][1], P[n + 1][1], q), R, col); } };
-  const legs = far => { for (const [x, ph, f] of [[6, 0, 0], [11, 3.14, 1], [23, 3.14 + .5, 0], [28, .5, 1]]) if (f === far) { const s = Math.sin(a + ph) * 5, lift = Math.max(0, Math.cos(a + ph)) * 3; part(p => { tube(p, [[x, -13], [x + s * .4, -7 - lift * .4], [x + s, -3 - lift]], 2.6, far ? TOM.d : TOM.a); p.disc(x + s + 1, -2 - lift, 3.6, far ? TOM.d : TOM.b, 2.2); }); } };
-  const hx = walk ? 28 : 16, hy = (walk ? -30 : -27) + bob, look = walk ? 2 : 0;
-  if (walk) {
-    const w = Math.sin(a) * 2.5; part(p => tube(p, [[1, -19 + bob], [-5, -22 + bob], [-8 + w * .4, -28 + bob], [-7 + w, -34 + bob], [-3 + w * 1.4, -38 + bob]], 2.4, TOM.d)); legs(1);
-    part(p => { for (let i = 0; i <= 12; i++) p.disc(5 + i * 1.75, -16 + bob - Math.sin(i / 12 * 3.14) * .8, 7.6, fur); for (let y = -9; y > -25; y--) for (let x = -3; x < 36; x++) if (p.get(x, y + bob)) p.p(x, y + bob, y < -21 ? TOM.b : y > -12 ? TOM.d : TOM.a); }); legs(0);
-  } else {
-    const w = k ? 1.5 : 0; part(p => tube(p, [[7, -3], [1, -3], [-4, -6], [-6 - w, -12], [-4 - w, -17]], 2.5, TOM.d));
-    part(p => { for (let y = -20; y <= 0; y++) { const q = (y + 20) / 20, r = 7.5 + Math.sin(q * 1.75) * 4.2 - (y > -2 ? 1.6 : 0); for (let x = -r; x <= r; x++) p.p(16 + x, y, x < -r * .62 ? TOM.d : x > r * .72 ? TOM.d : TOM.a); } p.disc(16, -11, 4.4, TOM.b, 5); });
-    for (const x of [11.5, 20.5]) part(p => { tube(p, [[x, -9], [x, -3]], 2.3, TOM.a); p.disc(x, -1.6, 3.6, TOM.b, 2.1); });
-  }
-  /* ears, then the head over them */ for (const s of [-1, 1]) part(p => { for (let j = 0; j < 10; j++) { const r = j * .5 + .4; for (let i = -r; i <= r; i++) p.p(hx + s * (9.5 - j * .12) + i + look * .5, hy - 17 + j, j > 3 && Math.abs(i) < r - 1.6 ? hex('#d79aa6') : TOM.a); } });
-  part(p => { p.disc(hx, hy, 14, fur, 10.6); p.disc(hx - 7, hy + 4, 6, fur, 5.4); p.disc(hx + 7, hy + 4, 6, (x, y, u, v) => v > .4 ? TOM.d : TOM.a, 5.4); });
-  const ex = hx + look, ey = hy + 1, shut = pose === 14 || pose === 13; for (const s of [-1, 1]) { const x = Math.round(ex + s * 6.5); if (!shut) { g.disc(x, ey, 3, TOM.k, 3.4); g.disc(x, ey, 2.2, TOM.e, 2.7); g.r(x, ey - 2, 2, 2, TOM.E); g.p(x - 1, ey + 1, hex('#1f9fc4')); } else for (let i = -3; i < 4; i++) g.p(x + i, ey + (pose === 13 ? -1 : 1) * Math.round((9 - i * i) * -.25) + (pose === 13 ? -1 : 0), TOM.k); }
-  g.disc(ex, ey + 5, 4.4, hex('#c9cdd6'), 2.8); g.r(ex - 1, ey + 3, 3, 1, TOM.n); g.p(ex, ey + 4, TOM.n); for (const [x, y] of [[-3, 5], [-2, 6], [-1, 6], [0, 5], [1, 6], [2, 6], [3, 5]]) g.p(ex + x, ey + y, TOM.k);
-  part(p => { for (let i = -9; i <= 9; i++) { const y = hy + 10 + Math.round((81 - i * i) * .022); p.r(hx + i, y, 1, 3, i < -3 ? TOM.T : TOM.t); } p.disc(hx + look, hy + 14, 1.8, hex('#ffd45e')); });
-  const jump = pose === 13 ? 7 : 0, cx = hx - 1 + (jump ? 1 : 0), cy = hy - 9 - jump; part(p => { p.disc(cx, cy, 9, (x, y, u) => u < -.4 ? TOM.h : u > .35 ? TOM.O : TOM.o, 2.2); for (let j = 0; j < 13; j++) { const r = 1.3 + (12 - j) * .46; for (let i = -r; i <= r; i++) { const u = i / r, band = j > 4 && j < 8; p.p(cx + i, cy - 1 - j, band ? (u > .3 ? TOM.W : TOM.w) : u < -.35 ? TOM.h : u > .35 ? TOM.O : TOM.o); } } });
-  return g.canvas();
+const STEPS = 12; /* frames in one full walk */
+/* ---------- the little Spartan who walks the road ----------
+   Nearly all helmet: polished gold with a tall red crest, two red eyes in the dark of it, a red cloak and very short legs.
+   By day he carries a spear; when the town goes dark he puts it up and takes out a torch.
+   pose: 0–11 round the walk, 12 standing, 13 hand raised in greeting, 14 blink; k: breath. held: 0 spear, 1 empty hand behind him, 2 torch */
+const KNIGHT = { ridge: ramp('6e4428 885533 a47146 d3833c f1b24f ffd451'), steel: ramp('46525f 6d7b86 93a1a8 b9c4c4 dbe2dc f7f8f0'), bronze: ramp('5a2a18 a04a14 d07a1a e2a828 efcd48 fbeb9c'), W: 180, H: 156, X: 90, Y: 110 };
+const FEATHER = ramp('4b1526 7f1f2c b02c30 d6453c ee7058 f9a585');
+/* the little warrior himself, used with his artist's permission: turned to face right, two of our pixels to each of his */
+const HEAD = '.......gjhihg.... ....gjjljhhhlg... ...gjjllljmmmlg.. ..gjjllljnnnnnl.. ..gjjjjgnioooonj. ..gjnnnnnhhmhhnn. ..gnioohmhmimhmo. .nnnnoohmmooommon .nioonnnnnmmmnnnn .nhonpppppnnnpppn .nhonpqqqqqqqqqpn mnhonpqqqqqqqqqpn mmmhonnqqqqqqqpnh .....mnqqqqqqqpnm'.split(' '), TORSO = '.....bbbbbbbbbbb. ......jgggvvgj... .....jjlllhhllj.. .....jlmmhoihmw.. .....jlmmhoohmw.. .....jjjgghhggj.. .....jjjllvvllj..'.split(' '), PAINT = { b: hex('#231c19'), g: hex('#95613e'), h: hex('#ffd451'), i: hex('#fbfbf9'), j: hex('#885533'), l: hex('#a47146'), m: hex('#f1b24f'), n: hex('#d3833c'), o: hex('#ffea8a'), p: hex('#e2ae84'), q: hex('#fae3b0'), v: hex('#553333'), w: hex('#e49641') };
+const FACE = { eye: hex('#1f5a42'), mouth: hex('#a83c0e'), hand: ramp('8a5638 b9794f cf9a70 e2ae84 fae3b0 fff3d2') };
+function knight(pose, k, held) {
+  const N = 90, g = new Surface(N, N, 44, 80), walk = pose < STEPS, a = pose / STEPS * 6.283, bob = walk ? Math.round(Math.abs(Math.cos(a)) * -2 + 1) : k, st = KNIGHT.steel, br = KNIGHT.bronze, hail = pose === STEPS + 1, sw = walk ? Math.sin(a) : 0;
+  const part = fn => { const p = new Surface(N, N, 44, 80); fn(p); const d = p.d.slice(); for (let y = 1; y < N - 1; y++) for (let x = 1; x < N - 1; x++) { const i = y * N + x; if (!d[i] && (d[i - 1] || d[i + 1] || d[i - N] || d[i + N])) p.d[i] = C.ink; } g.blit(p, 0, 0); };
+  const fist = (x, y) => part(p => { p.disc(x, y, 3.6, (X, Y, u, v) => tone(FACE.hand, 4.2 - v * 1.1 - u * .5), 3.3); p.r(x - 3, y + 2, 7, 1, FACE.hand[2]); });
+  const art = (p, rows, top) => rows.forEach((row, r) => { for (let c = 0; c < 17; c++) { const q = row[c]; if (q !== '.') p.r(c * 2 - 18, top + r * 2 + bob, 2, 2, PAINT[q]); } });
+  /* boots, then the belted tunic */ for (const [x, w, ph] of [[-8, 8, Math.PI], [4, 6, 0]]) { const dx = walk ? Math.round(Math.sin(a + ph) * 3) : 0, up = walk ? Math.round(Math.max(0, Math.cos(a + ph)) * 2.4) : 0; part(p => { p.r(x + dx, -4 - up, w, 4, PAINT.v); }); }
+  part(p => art(p, TORSO, -16));
+  /* the crest: a big red brush, sweeping from above the brow right down to the nape */
+  /* his head, crest and all, is drawn 15% larger than the rest, growing up from the collar */ const hu = x => -1 + (x + 1) * 1.15, hv = y => -16 + (y + 16) * 1.15;
+  const arc = (p, from, to, each) => { for (let i = 0; i <= 60; i += .15) { const u = i / 60, t = lerp(from, to, u); each(u, i, (h, col) => p.p(Math.round(hu(-1 + Math.cos(t) * (17 + h))), Math.round(hv(-27 + Math.sin(t) * (16 + h))) + bob, col)); } };
+  part(p => arc(p, -1, -3.27, (u, i, at) => { const H = 6 + Math.sin(Math.min(1, u * 1.25) * 3.14) * 2.6 - Math.max(0, u - .8) * 9; for (let h = 0; h <= H; h += .4) at(5.4 + h, tone(FEATHER, 1.9 + h / H * 2.4 - (i % 4 < .3 ? 1.3 : 0))); }));
+  /* helmet and face: bright green slots for eyes, wide apart, and a small mouth */
+  part(p => {
+    /* the ridge that holds the crest swells straight out of the helmet: same metal, no line between, brown where it leaves the crown and gold along its lip */
+    arc(p, -1.12, -3.24, (u, i, at) => { for (let h = -7; h <= 4.4; h += .4) at(h, tone(KNIGHT.ridge, 1.2 + clamp((h + 1) / 5.4, 0, 1) * 2.6 + Math.max(0, .3 - u) * 3.4 - Math.max(0, u - .7) * 2.2)); });
+    HEAD.forEach((row, r) => { for (let c = 0; c < 17; c++) if (row[c] !== '.') { const x = Math.round(hu(c * 2 - 18)), y = Math.round(hv(r * 2 - 44)); p.r(x, y + bob, Math.round(hu(c * 2 - 16)) - x, Math.round(hv(r * 2 - 42)) - y, PAINT[row[c]]); } }); });
+  for (const x of [-5, 11]) if (pose === STEPS + 2) g.r(x, -23 + bob, 2, 1, FACE.eye); else g.r(x, -25 + bob, 2, 5, FACE.eye); g.r(2, -20 + bob, 5, hail ? 3 : 2, FACE.mouth);
+  /* what he carries, then the fist round it */ const hx = held === 1 ? 11 : 26, hy = (held === 1 ? -11 : hail ? -17 : -11) + bob + Math.round(sw * 1.2);
+  if (held === 0) { /* a fine spear: dark polished shaft bound in gold, a scarlet tassel, a long leaf of a blade with a gold flame let into it, a gold spike at the butt */
+    part(p => { for (let i = -10; i < 26; i++) { p.r(hx - 1, hy - i, 2, 1, C.darkwood[3]); p.p(hx - 1, hy - i, C.darkwood[5]); } for (const i of [-7, 5, 6, 14, 22, 23]) { p.r(hx - 1, hy - i, 2, 1, C.gold[3]); p.p(hx - 1, hy - i, C.gold[5]); } p.r(hx - 1, hy + 10, 2, 2, C.gold[3]); p.p(hx - 1, hy + 12, C.gold[4]); });
+    part(p => { for (let i = 0; i < 7; i++) { const w = 1 + (i > 1 ? 1 : 0) + (i > 4 ? 1 : 0), d = Math.round((walk ? Math.sin(a * 2) : k * .5) * i * .2); for (let x = -w; x < w; x++) p.p(hx + x - d, hy - 23 + i, FEATHER[(x + i) & 1 ? 3 : x < 0 ? 4 : 2]); } });
+    part(p => { p.r(hx - 3, hy - 26, 6, 2, C.gold[3]); p.r(hx - 3, hy - 26, 4, 1, C.gold[5]); [2, 3, 3, 4, 4, 4, 3, 3, 3, 2, 2, 2, 1, 1].forEach((w, i) => { for (let x = -w; x < w; x++) p.p(hx + x, hy - 27 - i, x === -w ? C.white[5] : x < 0 ? st[4] : x === w - 1 ? st[2] : st[3]); }); for (let i = 1; i < 9; i++) { p.p(hx - 1, hy - 27 - i, C.gold[5]); p.p(hx, hy - 27 - i, C.gold[3]); } p.p(hx - 2, hy - 30, C.gold[4]); p.p(hx + 1, hy - 30, C.gold[2]); p.p(hx - 2, hy - 31, C.gold[4]); p.p(hx + 1, hy - 31, C.gold[2]); }); }
+  if (held === 2) part(p => { for (let i = -6; i < 11; i++) { p.r(hx - 1, hy - i, 3, 1, C.wood[3]); p.p(hx - 1, hy - i, C.wood[5]); } p.r(hx - 2, hy - 14, 5, 5, C.darkwood[2]); p.r(hx - 2, hy - 13, 5, 1, C.sand[3]); p.r(hx - 2, hy - 11, 5, 1, C.sand[2]); });
+  fist(hx, hy);
+  /* the round shield, with its Λ */ part(p => { const x = -14, y = -10 + bob - Math.round(sw * 1.2); p.disc(x, y, 9.4, (X, Y, u, v) => tone(br, 3.6 - v * .9 - u * .7)); p.disc(x, y, 7.4, (X, Y, u, v) => tone(FEATHER, 2.9 - v * .7 - u * .4)); for (let i = 0; i < 10; i++) for (const d of [-1, 1]) p.r(Math.round(x + d * i * .5) + (d < 0 ? -1 : 0), y - 5 + i, 2, 1, br[5]); });
+  /* his shadow stays on the road */ for (let y = 0; y < 3; y++) for (let x = -13; x <= 14; x++) if (((x - .5) / 13.5) ** 2 + ((y - 1) / 1.6) ** 2 < 1 && !g.get(x, y)) g.p(x, y, hex('#3a2f3a'));
+  const im = g.canvas(); im.hand = [hx, hy - 14]; return im;
 }
-/* standing in for the cat until his replacement is chosen: a red question mark. Set GUIDE to coneCat to bring him back.
-   It hops along the road, squashing as it lands, swells for a greeting, and never turns its back to front */
-function redMark(pose, k) {
-  const g = new Surface(64, 72, 14, 60), walk = pose < STEPS, a = pose / STEPS * 6.283, hop = walk ? Math.abs(Math.sin(a)) : 0, up = Math.round(hop * 7) + (pose === STEPS + 1 ? 5 : 0) + (walk ? 0 : k), sq = walk ? 1.1 - hop * .16 : pose === STEPS + 2 ? 1.08 : 1, z = pose === STEPS + 1 ? 1.06 : 1, R = ramp('5e0f1c 9c1826 d3242f f03c40 ff6d66 ffb3a6'), X = 18, lean = walk ? Math.sin(a) * .1 : 0, P = [];
-  for (let i = 0; i <= 26; i++) { const t = -3.3 + i / 26 * 4.35; P.push([Math.cos(t) * 9.2, -34 + Math.sin(t) * 9]); } for (let i = 1; i <= 8; i++) { const q = i / 8; P.push([lerp(4.6, 0, smooth(q)), lerp(-26.2, -17, q)]); } P.push([0, -14.5]);
-  const put = (x, y, r, dx, dy, v) => { const s = (y + 0) * z / sq; const px = X + (x * sq * z) - s * lean, py = s - up; g.disc(px + dx, py + dy, r * z, typeof v === 'function' ? v : R[v]); };
-  for (let j = 3; j >= 1; j--) { for (const [x, y] of P) put(x, y, 4.3, j, 0, j > 1 ? 0 : 1); put(0, -4.4, 4.6, j, 0, j > 1 ? 0 : 1); }
-  for (const [x, y] of P) put(x, y, 4.3, 0, 0, 2); for (const [x, y] of P) put(x, y, 3, -.6, -.7, 3); for (const [x, y] of P.slice(3, 18)) put(x, y, 1.1, -1.2, -1.6, 4); put(0, -4.4, 4.6, 0, 0, 2); put(0, -4.4, 3.2, -.6, -.7, 3); put(-1.4, -6, 1, 0, 0, 5); g.outline(.9, hex('#2a0a14'));
-  /* its shadow stays on the road */ const w = Math.round(9 - hop * 3 - (pose === STEPS + 1 ? 2 : 0)); for (let y = 0; y < 3; y++) for (let x = -w; x <= w; x++) if ((x / (w + .5)) ** 2 + ((y - 1) / 1.6) ** 2 < 1 && !g.get(X + x, y)) g.p(X + x, y, hex('#3a2f3a')); return g.canvas();
+/* a speech bubble in the road's pixels, its tail at x, y, lettered in the page's own type so that it reads as clearly as everything else.
+   q 0–1 opens it; shift: how far the bubble sits to the right of its tail; left, right: how much screen there is either side */
+const SPEECH = '500 9.4px "Alegreya Sans", "Gill Sans", "Trebuchet MS", sans-serif';
+function speech(c, word, x, y, q, shift = 0, left = 999, right = 999) {
+  c.font = SPEECH; const w = Math.ceil(c.measureText(word).width), W = Math.round((w + 9) * Math.min(1, .4 + q * .6)), H = Math.max(3, Math.round(13 * springy(q))), X = Math.round(clamp(x + shift - W / 2, x - Math.max(6, left - 4), Math.max(x - left + 4, x + Math.max(6, right - 4) - W))), Y = Math.round(y - 4 - H), ink = '#2a2133', paper = '#fffaf0';
+  dot(c, X + 1, Y - 1, W - 2, H + 2, ink); dot(c, X - 1, Y + 1, W + 2, H - 2, ink); dot(c, X, Y, W, H, ink); dot(c, x - 3, Y + H, 6, 2, ink); dot(c, x - 2, Y + H + 2, 4, 1, ink); dot(c, x - 1, Y + H + 3, 2, 1, ink); dot(c, X + 1, Y, W - 2, H, paper); dot(c, X, Y + 1, W, H - 2, paper); dot(c, x - 2, Y + H - 1, 4, 2, paper); dot(c, x - 1, Y + H + 1, 2, 1, paper);
+  if (q < 1) return; c.fillStyle = '#1d1526'; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillText(word, X + W / 2, Y + 9.6);
 }
-const GUIDE = redMark;
+/* he is drawn at five eighths of the road's own pixel, so that he fits between its edges; his words stay at full size to be readable. FINE: canvas dots to one of his pixels, a number that divides evenly for both */
+const SIZE = .72, FINE = 5;
+const TALK = { first: 2.5, every: 13, lasts: 2.6 };
 class Guide {
-  constructor(cv) { this.cv = cv; this.c = cv.getContext('2d'); cv.width = 64; cv.height = 72; this.im = Array.from({ length: STEPS + 3 }, (_, p) => [0, 1].map(k => GUIDE(p, k))); this.y = 150; this.go = 0; this.face = 1; this.bow = -9; this.path = []; }
+  constructor(cv) { this.cv = cv; this.c = cv.getContext('2d'); cv.width = KNIGHT.W * FINE; cv.height = KNIGHT.H * FINE; cv.style.imageRendering = 'auto'; this.im = {}; this.y = 150; this.go = 0; this.face = 1; this.bow = -9; this.path = []; this.dark = 0; this.room = [999, 999]; }
+  frame(p, k, h) { return this.im[p + '/' + k + '/' + h] ??= knight(p, k, h); }
   at(y) { const P = this.path; let a = 0, b = P.length - 1; while (b - a > 1) { const m = a + b >> 1; P[m][1] < y ? a = m : b = m; } const [x0, y0] = P[a], [x1, y1] = P[b]; return lerp(x0, x1, clamp((y - y0) / Math.max(.01, y1 - y0), 0, 1)); }
   greet(t) { this.bow = t; }
   step(dt, t, want, s) {
-    if (!this.path.length) return false; const end = this.path[this.path.length - 1][1] - 8; want = clamp(want, 150 * s / 2, end); const d = want - this.y, v = Math.sign(d) * Math.min(Math.abs(d) * 4.2, 1500, Math.max(90, Math.abs(d) * 4.2)), move = Math.abs(d) < 2 ? d : clamp(v * dt, -Math.abs(d), Math.abs(d)), x0 = this.x ?? this.at(this.y); this.y += move; this.x = this.at(this.y); const dist = Math.hypot(this.x - x0, move); this.go += dist; if (Math.abs(this.x - x0) > .15) this.face = this.x > x0 ? 1 : -1; const walking = dist > .25; this.rest = walking ? 0 : (this.rest || 0) + dt;
-    const pose = walking ? Math.floor(this.go / (2.6 * s)) % STEPS : t - this.bow < 1.1 && t > this.bow ? STEPS + 1 : t % 3.7 > 3.55 ? STEPS + 2 : STEPS, k = Math.sin(t * 2.2) > 0 ? 1 : 0; const key = pose + '/' + k; if (key !== this.key) { this.key = key; this.c.clearRect(0, 0, 64, 72); this.c.drawImage(this.im[pose][k], 0, 0); }
-    if (this.s !== s) { this.s = s; this.cv.style.width = 64 * s + 'px'; } if (dt && this.born === undefined) { this.born = t; this.y = clamp(want, 150 * s / 2, end); this.x = this.at(this.y); } const pop = dt ? springy(clamp((t - this.born) / .6, 0, 1)) : 1; this.cv.style.transformOrigin = `${32 * s}px ${60 * s}px`; this.cv.style.transform = `translate(${(this.x - 32 * s).toFixed(1)}px, ${(this.y - 60 * s).toFixed(1)}px)${this.face < 0 && GUIDE === coneCat ? ' scaleX(-1)' : ''}${pop === 1 ? '' : ` scale(${pop.toFixed(3)})`}`; return walking;
+    const z = s * SIZE * (innerWidth < 600 ? .92 : 1); /* a touch smaller on phones, to keep clear of the words */
+    if (!this.path.length) return false; const end = this.path[this.path.length - 1][1] - 8; want = clamp(want, 150 * s / 2, end); const d = want - this.y, v = Math.sign(d) * Math.min(Math.abs(d) * 4.2, 1500, Math.max(90, Math.abs(d) * 4.2)), move = Math.abs(d) < 2 ? d : clamp(v * dt, -Math.abs(d), Math.abs(d)), x0 = this.x ?? this.at(this.y); this.y += move; this.x = this.at(this.y); const dist = Math.hypot(this.x - x0, move); this.go += dist;  this.room = [Math.floor(Math.max(this.x, 37 * z) / z), Math.floor((innerWidth - this.x) / z)]; /* looks right, except while the road is really carrying him left, or where that would push his sword off the screen */ const slant = (this.x - x0) / (Math.abs(move) || 1); this.face = this.room[1] < 32 || dist > .25 && slant < -.35 && this.room[0] >= 32 ? -1 : 1; const walking = dist > .25; this.rest = walking ? 0 : (this.rest || 0) + dt;
+    /* spear away, reach behind, torch out, light it; and the same backwards at sunrise */ const night = scene.night && scene.night.goal ? 1 : 0; this.dark = dt ? clamp(this.dark + Math.sign(night - this.dark) * dt / .9, 0, 1) : night; const held = this.dark < .25 ? 0 : this.dark < .55 ? 1 : 2, fire = clamp((this.dark - .75) / .25, 0, 1);
+    const pose = walking ? Math.floor(this.go / (2.6 * z)) % STEPS : t - this.bow < 1.1 && t > this.bow ? STEPS + 1 : t % 3.7 > 3.55 ? STEPS + 2 : STEPS, k = !walking && Math.sin(t * 2.2) > 0 ? 1 : 0;
+    const say = t - TALK.first, n = Math.floor(say / TALK.every), r = say - n * TALK.every, talking = say > 0 && r < TALK.lasts; if (talking && this.said !== n) { this.said = n; this.word = walking || n & 1 ? 'Onwards!' : 'Hi!'; } const open = talking ? Math.round(Math.min(1, r / .22, (TALK.lasts - r) / .14) * 6) / 6 : 0;
+    const key = [pose, k, held, this.face, open, open && this.word + this.room, fire ? Math.floor(t * 14) : 0].join('/'); if (key !== this.key) { this.key = key; this.paint(pose, k, held, fire, open, t); }
+    if (this.s !== s) { this.s = s; this.cv.style.width = KNIGHT.W * z + 'px'; } if (dt && this.born === undefined) { this.born = t; this.y = clamp(want, 150 * s / 2, end); this.x = this.at(this.y); } const pop = dt ? springy(clamp((t - this.born) / .6, 0, 1)) : 1; this.cv.style.transformOrigin = `${KNIGHT.X * z}px ${KNIGHT.Y * z}px`; this.cv.style.transform = `translate(${(Math.max(this.x, 37 * z) /* clear of the edge on phones */ - KNIGHT.X * z).toFixed(1)}px, ${(this.y - KNIGHT.Y * z).toFixed(1)}px)${pop === 1 ? '' : ` scale(${pop.toFixed(3)})`}`; return walking;
+  }
+  paint(pose, k, held, fire, open, t) {
+    const { c } = this, { W, H, X, Y } = KNIGHT, im = this.frame(pose, k, held), [hx, hy] = im.hand, f = this.face, fx = X + f * hx, fy = Y + hy - 2; c.setTransform(FINE, 0, 0, FINE, 0, 0); c.clearRect(0, 0, W, H); c.imageSmoothingEnabled = false;
+    if (fire) { haze(c, fx, fy + 12, (50 + hash(Math.floor(t * 7), 1, 701) * 4) * fire, '255,166,74', .75); }
+    c.save(); c.translate(X, Y); c.scale(f, 1); c.drawImage(im, -44, -80); c.restore();
+    if (fire) { /* firelight on the side of him that faces it */ c.globalCompositeOperation = 'source-atop'; const g = c.createRadialGradient(fx, fy, 2, fx, fy, 34); g.addColorStop(0, 'rgba(255,176,84,.42)'); g.addColorStop(1, 'rgba(255,176,84,0)'); c.fillStyle = g; c.fillRect(X - 45, Y - 80, 90, 84); c.globalCompositeOperation = 'source-over';
+      const q = Math.floor(t * 14); for (let i = -3; i <= 3; i++) { const h = (11 - Math.abs(i) * 2.6 + hash(i, q, 702) * 5) * fire, b = Math.round(Math.sin(t * 5 + i) * .6); dot(c, fx + i + b, fy + 1 - h, 1, h, '#c8452c'); if (Math.abs(i) < 3) dot(c, fx + i, fy + 1 - h * .74, 1, h * .74, '#f58c33'); if (Math.abs(i) < 2) dot(c, fx + i, fy + 1 - h * .46, 1, h * .46, '#fde7a4'); }
+      for (let i = 0; i < 4; i++) { const u = (t * .9 + i / 4) % 1; dot(c, fx + Math.sin(u * 7 + i * 2) * 4, fy - 9 - u * 18, 1, 1, u < .5 ? '#ffd07a' : '#e0703a'); } if (fire < 1) for (let i = 0; i < 9; i++) { const A = i / 9 * 6.283; dot(c, fx + Math.cos(A) * fire * 13, fy - 4 + Math.sin(A) * fire * 13, 2, 2, '#fde7a4'); } }
+    if (open) { c.setTransform(FINE / SIZE, 0, 0, FINE / SIZE, (X + 3) * FINE, (Y - 69) * FINE); speech(c, this.word, 0, 0, open, this.room[0] * SIZE < 50 ? 0 : 5, ...this.room.map(v => Math.floor(v * SIZE))); }
   }
 }
 
@@ -3782,7 +3807,7 @@ function drawRoad() {
   const s = roadScale(), main = $('main'), box = main.getBoundingClientRect(), W = document.documentElement.clientWidth, narrow = W <= 800, pts = [], R = narrow ? 9 : 15, y = v => (v - box.top) / s, gaps = $$('.aside'); mainH = box.height;
   const secs = $$('main section').map((sec, i) => { const c = sec.querySelector('.copy').getBoundingClientRect(), b = sec.getBoundingClientRect(), mid = parseFloat(getComputedStyle(sec).columnGap) / 2; return { x: (narrow ? i % 2 ? 26 : 36 : i % 2 ? c.left - mid : c.right + mid) / s, a: y(b.top), b: y(b.bottom) }; });
   const mid0 = scene.bridgeAt / s; first = [mid0, GATE, narrow ? 10 : Math.min(18, 21 * scene.s / s + 2)]; pts.push([...first]); /* straight on from the bridge, past the cottage, and only then does it wander */
-  secs.forEach((q, i) => { if (!i) pts.push([mid0, Math.max(q.a + 20, narrow ? 0 : GATE + 78), R], [mid0, q.b + (scene.close ? 0 : 24), R]); else pts.push([q.x, i ? q.a : Math.max(q.a + 20, narrow ? 0 : GATE + 78), R], [q.x + (narrow ? 0 : i % 2 ? 6 : -6), q.b - (i === 3 ? 40 : 0), R]); const g = gaps[i]?.getBoundingClientRect(); if (g) pts.push([(narrow ? 32 : i % 2 ? W * .2 : W * .8) / s, y((g.top + g.bottom) / 2), R]); });
+  secs.forEach((q, i) => { if (!i) pts.push([mid0, Math.max(q.a + 20, narrow ? 0 : GATE + 78), R], [mid0, q.b + (scene.close ? 0 : 24), R]); else pts.push([q.x, i ? q.a : Math.max(q.a + 20, narrow ? 0 : GATE + 78), R], [q.x + (W < 1320 ? 0 : i % 2 ? 6 : -6), q.b - (i === 3 ? 40 : 0), R]); const g = gaps[i]?.getBoundingClientRect(); if (g) pts.push([(narrow ? 32 : i % 2 ? W * .2 : W * .8) / s, y((g.top + g.bottom) / 2), R]); });
   /* the last stretch turns in to the inn's front yard and ends there */
   const inn = $('[data-place=post]'), ir = inn.getBoundingClientRect(), last = secs[3].a + ir.height / s; if (!narrow) { pts[pts.length - 1][1] = last - 70; pts.push([(ir.left + ir.width * .56) / s, last - 24, R]); } else pts.push([34 / s, y($('#contact .copy').getBoundingClientRect().bottom) + 10, R]);
   const hint = $('.hint'), rects = q => $$(q).map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => [r.left / s, y(r.top) - GATE, r.right / s, y(r.bottom) - GATE]), clear = rects('.copy'), art = rects('.stop canvas, .aside canvas');
